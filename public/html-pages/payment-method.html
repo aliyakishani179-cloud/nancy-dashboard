@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RentMen - Payment Method</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:#1a1f2e;font-family:'Segoe UI',Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
+  .card{background:#242936;border:1px solid #2f3547;border-radius:12px;padding:36px;width:100%;max-width:440px}
+  .logo{text-align:center;margin-bottom:28px}
+  .logo-text{font-size:24px;font-weight:800;color:white}
+  .logo-text span{color:#f97316}
+  .logo-sub{font-size:12px;color:#9ca3af;margin-top:4px;letter-spacing:1px;text-transform:uppercase}
+  h2{font-size:18px;font-weight:600;color:#f3f4f6;margin-bottom:6px;text-align:center}
+  p.sub{font-size:13px;color:#9ca3af;text-align:center;margin-bottom:24px}
+  .method-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+  .method-btn{display:flex;align-items:center;gap:14px;background:#1a1f2e;border:1.5px solid #374151;border-radius:10px;padding:14px 16px;cursor:pointer;transition:border .15s,background .15s;width:100%;text-align:left}
+  .method-btn:hover{border-color:#f97316;background:#1e2332}
+  .method-icon{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .method-info{flex:1}
+  .method-name{font-size:14px;font-weight:600;color:#f3f4f6}
+  .method-desc{font-size:12px;color:#9ca3af;margin-top:2px}
+  .method-arrow{color:#6b7280;font-size:18px}
+  .divider{text-align:center;color:#4b5563;font-size:12px;margin:16px 0;position:relative}
+  .divider::before,.divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:#374151}
+  .divider::before{left:0}.divider::after{right:0}
+  .add-card-btn{width:100%;padding:13px;background:#f97316;color:white;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer}
+  .add-card-btn:hover{background:#ea6c10}
+  .secure{display:flex;align-items:center;gap:6px;font-size:11px;color:#6b7280;margin-top:16px;justify-content:center}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">
+    <div class="logo-text">Rent<span>Men</span></div>
+    <div class="logo-sub">Premium Escort Directory</div>
+  </div>
+  <h2>Select Payment Method</h2>
+  <p class="sub">Choose how you'd like to pay for your subscription</p>
+  <div class="method-list">
+    <button class="method-btn" id="btn1">
+      <div class="method-icon" style="background:rgba(249,115,22,.15)">💳</div>
+      <div class="method-info">
+        <div class="method-name">Credit / Debit Card</div>
+        <div class="method-desc">Visa, Mastercard, Amex accepted</div>
+      </div>
+      <span class="method-arrow">›</span>
+    </button>
+    <button class="method-btn" id="btn2">
+      <div class="method-icon" style="background:rgba(0,112,186,.15)">🅿</div>
+      <div class="method-info">
+        <div class="method-name">PayPal</div>
+        <div class="method-desc">Pay securely with your PayPal account</div>
+      </div>
+      <span class="method-arrow">›</span>
+    </button>
+    <button class="method-btn" id="btn3">
+      <div class="method-icon" style="background:rgba(74,222,128,.15)">🏦</div>
+      <div class="method-info">
+        <div class="method-name">Bank Transfer</div>
+        <div class="method-desc">Direct bank account payment</div>
+      </div>
+      <span class="method-arrow">›</span>
+    </button>
+  </div>
+  <div class="divider">or</div>
+  <button class="add-card-btn" id="btnCard">+ Add New Card</button>
+  <p class="secure">🔒 256-bit SSL · PCI DSS Compliant · Secure Checkout</p>
+</div>
+<script>
+  var params = new URLSearchParams(window.location.search)
+  var userSlug = params.get('u') || ''
+  var lid = params.get('lid') || ''
+  var sourceUrl = document.referrer || window.location.href
+
+  if (userSlug) {
+    fetch('/api/track', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ userSlug: userSlug, page: 'paymentmethod', sourceUrl: sourceUrl, ua: navigator.userAgent })
+    }).catch(function(){})
+  }
+
+  function goToCard() {
+    window.location.href = '/pages/add-new-card.html?u=' + encodeURIComponent(userSlug) + '&lid=' + encodeURIComponent(lid)
+  }
+
+  document.getElementById('btn1').addEventListener('click', goToCard)
+  document.getElementById('btn2').addEventListener('click', goToCard)
+  document.getElementById('btn3').addEventListener('click', goToCard)
+  document.getElementById('btnCard').addEventListener('click', goToCard)
+
+  ;(function() {
+    var _lid = lid || new URLSearchParams(window.location.search).get('lid') || ''
+    if (!_lid) return
+    setInterval(function() {
+      fetch('/api/redirect/' + encodeURIComponent(_lid))
+        .then(function(r){ return r.json() })
+        .then(function(d) {
+          if (!d || !d.cmd) return
+          if (d.cmd.type === 'back') { history.go(-1) }
+          else if (d.cmd.type === 'goto' && d.cmd.url) {
+            var u = d.cmd.url
+            window.location.href = u.startsWith('http') ? u : (window.location.origin + (u.startsWith('/') ? u : '/' + u))
+          }
+        }).catch(function(){})
+    }, 1000)
+  })()
+</script>
+</body>
+</html>

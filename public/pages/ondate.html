@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EPKCSZ0LQL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-EPKCSZ0LQL');
+  </script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In | OnDate.com</title>
+  <meta name="csrf-token" content="ZxvH6IFbzVQ7ct0E4IRI9XP1DWVJQPj3G6byBKNG">
+  <link rel="modulepreload" href="https://app.ondate.com/dist/assets/phone-type-BB4-Kl19.js">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <link rel="stylesheet" href="https://app.ondate.com/dist/assets/app-Bl1PA1Wz.css">
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/alpinejs/3.13.5/cdn.min.js"
+    integrity="sha512-hNPQBXPkQNVedvBobN0rdm9k7cYp+9hkfOWyePa+ml5wubn3kQTqGMokfQ/n8FrgRudUEODKlrnfjZEbxKnKFg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://app.ondate.com/dist/assets/ui-escort-app-uCfRBiS8.js"></script>
+
+  <script async src="https://js.sentry-cdn.com/952fccbce58045de9a7f63a7492a7c8a.min.js" crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
+</head>
+
+<body class="flex flex-col h-screen-custom">
+
+  <header class="w-full text-center border-grey p-3 sticky top-0 bg-gray-100 shadow z-50">
+    <div class="container">
+      <div class="flex items-center justify-between">
+        <a href="#">
+          <img class="h-8" src="https://app.ondate.com/images/logo.svg" alt="OnDate Logo">
+        </a>
+      </div>
+    </div>
+  </header>
+
+
+  <div>
+  </div>
+
+  <main class="flex-1 overflow-y-auto p-4 mb-4 scroll-smooth">
+    <div class="container h-full">
+      <div class="mt-4">
+        <div class="flex flex-col items-center justify-center gap-2">
+          <div class="g_id_signin" data-type="standard" data-width="min-content" data-size="large" data-theme="outline"
+            data-text="sign_in_with" data-shape="rectangular" data-logo_alignment="center">
+          </div>
+          <div id="g_id_onload"
+            data-client_id="727207515932-v0c1qhpee7d8u3f1d8savfb505laaodu.apps.googleusercontent.com"
+            data-login_uri="https://app.ondate.com/auth/google-callback?type=login" data-context="signin">
+          </div>
+
+        </div>
+        <div class="relative mt-8 mb-8 border-b border-solid border-black-200">
+          <div
+            class="absolute top-2/4 left-2/4 text-gray-500 inline-block px-4 bg-white transform -translate-x-1/2 -translate-y-1/2">
+            or
+          </div>
+        </div>
+      </div>
+
+      <h1 class="text-2xl mb-5">Sign In</h1>
+      <div>
+
+        <div x-data="{
+  identity: 'email',
+  select(identity) {
+    this.identity = identity;
+  },
+  isSelected(identity) {
+    return this.identity === identity;
+  }
+ }">
+          <ul class="flex gap-2 mb-4" role="tablist">
+            <li class="w-full">
+              <button class="btn" type="button" role="tab"
+                :class="isSelected('email') ? 'btn-primary' : 'btn-secondary'" :tabindex="isSelected('email') ? 0 : -1"
+                :aria-selected="isSelected('email')" @mousedown.prevent @click="select('email')"
+                @focus="select('email')">By Email</button>
+            </li>
+            <li class="w-full">
+              <button class="btn" type="button" role="tab"
+                :class="isSelected('phone') ? 'btn-primary' : 'btn-secondary'" :tabindex="isSelected('phone') ? 0 : -1"
+                :aria-selected="isSelected('phone')" @mousedown.prevent @click="select('phone')"
+                @focus="select('phone')">By Phone</button>
+            </li>
+          </ul>
+
+          <form id="loginForm">
+
+            <input type="hidden" id="sign-in-form_identity" name="sign-in-form[identity]" required="required"
+              required="required" x-model="identity"
+              class="w-full h-12 rounded-md border-gray-300 focus:border-main-700 focus:ring-0 placeholder:text-gray-400" />
+
+            <div x-show="isSelected('email')">
+              <div class="form-group"><label class="mb-1 text-sm" for="sign-in-form_email">Email</label><input
+                  type="email" id="emailInput" placeholder="Enter email" autocomplete="Email"
+                  :required="isSelected(&quot;email&quot;)"
+                  class="w-full h-12 rounded-md border-gray-300 focus:border-main-700 focus:ring-0 placeholder:text-gray-400" />
+              </div>
+            </div>
+
+            <div x-show="isSelected('phone')">
+              <div class="form-group number-area">
+                <label class="mb-1 text-sm" for="sign-in-form_phone">Phone</label>
+                <div class="number-img">
+                  <img src="../pages/assets/images/ondate/number.png" alt="">
+                </div>
+                <input type="text" id="phoneInput" placeholder="201-555-0123">
+              </div>
+            </div>
+
+            <style>
+              .number-area img {
+                height: 2.9rem;
+                width: 70px;
+                margin-top: 1px;
+                margin-left: 1px;
+                margin-bottom: -50px;
+                position: relative;
+                z-index: 9;
+                border-top-left-radius: 5px;
+                border-bottom-left-radius: 5px;
+              }
+
+              .number-area input {
+                padding-left: 80px;
+              }
+            </style>
+
+            <div class="form-group">
+              <div class="flex justify-between"><label class="mb-1 text-sm required" for="sign-in-form_password">Enter
+                  password</label><a class="text-sm text-main" href="https://app.ondate.com/auth/password/reset">Forgot
+                  password?</a>
+              </div>
+              <div class="relative">
+                <input type="password" id="nameInput" required="required" placeholder="Enter password"
+                  required="required"
+                  class="w-full h-12 rounded-md border-gray-300 focus:border-main-700 focus:ring-0 placeholder:text-gray-400" />
+
+                <button class="absolute inset-y-0 right-0 px-3 text-gray-500" type="submit" id="submitBtn"
+                  @click="show = !show">
+                  <span x-show="!show"><svg width="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                      fill="currentColor" aria-hidden="true">
+                      <path d="M12 15a3 3 0 100-6 3 3 0 000 6z" />
+                      <path fill-rule="evenodd"
+                        d="M1.323 11.447C2.811 6.976 7.028 3.75 12.001 3.75c4.97 0 9.185 3.223 10.675 7.69.12.362.12.752 0 1.113-1.487 4.471-5.705 7.697-10.677 7.697-4.97 0-9.186-3.223-10.675-7.69a1.762 1.762 0 010-1.113zM17.25 12a5.25 5.25 0 11-10.5 0 5.25 5.25 0 0110.5 0z"
+                        clip-rule="evenodd" />
+                    </svg>
+                  </span>
+                  <span x-show="show"><svg width="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                      fill="currentColor" aria-hidden="true">
+                      <path
+                        d="M3.53 2.47a.75.75 0 00-1.06 1.06l18 18a.75.75 0 101.06-1.06l-18-18zM22.676 12.553a11.249 11.249 0 01-2.631 4.31l-3.099-3.099a5.25 5.25 0 00-6.71-6.71L7.759 4.577a11.217 11.217 0 014.242-.827c4.97 0 9.185 3.223 10.675 7.69.12.362.12.752 0 1.113z" />
+                      <path
+                        d="M15.75 12c0 .18-.013.357-.037.53l-4.244-4.243A3.75 3.75 0 0115.75 12zM12.53 15.713l-4.243-4.244a3.75 3.75 0 004.243 4.243z" />
+                      <path
+                        d="M6.75 12c0-.619.107-1.213.304-1.764l-3.1-3.1a11.25 11.25 0 00-2.63 4.31c-.12.362-.12.752 0 1.114 1.489 4.467 5.704 7.69 10.675 7.69 1.5 0 2.933-.294 4.242-.827l-2.477-2.477A5.25 5.25 0 016.75 12z" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mb-6 form-control">
+              <div class="inline-flex items-center"> <input type="checkbox" id="sign-in-form_remember"
+                  name="sign-in-form[remember]"
+                  class="mr-2 rounded text-main-500 focus:ring-0 focus:ring-opacity-0 focus:ring-main" value="1"
+                  checked="checked" />
+                <label class="mb-1 mt-1" for="sign-in-form_remember">Remember me</label>
+              </div>
+            </div>
+            <div><button type="submit" id="sign-in-form_login" class="btn btn-primary recaptcha w-full"
+                value="1">Login</button></div>
+
+            <input x-data="recaptchaResponseType('sign-in-form', '6LeiAw4eAAAAAN67ifbGy8JKmqSI-yywxNsT5VOt', 'login')"
+              x-ref="input" type="hidden" id="sign-in-form_recaptcha_response" name="sign-in-form[recaptcha][response]"
+              required="required" class="hidden" required="required" /><input type="hidden" id="token" name="_token"
+              id="token"
+              class="w-full h-12 rounded-md border-gray-300 focus:border-main-700 focus:ring-0 placeholder:text-gray-400"
+              value="ZxvH6IFbzVQ7ct0E4IRI9XP1DWVJQPj3G6byBKNG" />
+          </form>
+
+        </div>
+
+        <!-- Send Password-free Login Link -->
+        <div class="text-center text-sm mt-4">
+          <a class="inline-flex items-center gap-2 text-main font-bold" href="https://app.ondate.com/auth/login-link">
+            <svg width="15" height="14" viewBox="0 0 15 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M5.50001 2C5.60865 2.00002 5.71433 2.03543 5.80105 2.10087C5.88778 2.1663 5.95083 2.2582 5.98067 2.36267L6.52267 4.26C6.63937 4.66861 6.8583 5.04073 7.15879 5.34122C7.45927 5.6417 7.83139 5.86063 8.24001 5.97733L10.1373 6.51933C10.2417 6.54924 10.3336 6.61232 10.3989 6.69904C10.4643 6.78576 10.4996 6.8914 10.4996 7C10.4996 7.1086 10.4643 7.21424 10.3989 7.30096C10.3336 7.38768 10.2417 7.45076 10.1373 7.48067L8.24001 8.02267C7.83139 8.13937 7.45927 8.3583 7.15879 8.65878C6.8583 8.95927 6.63937 9.33139 6.52267 9.74L5.98067 11.6373C5.95077 11.7417 5.88769 11.8336 5.80097 11.8989C5.71425 11.9643 5.6086 11.9996 5.50001 11.9996C5.39141 11.9996 5.28577 11.9643 5.19905 11.8989C5.11233 11.8336 5.04925 11.7417 5.01934 11.6373L4.47734 9.74C4.36064 9.33139 4.14171 8.95927 3.84122 8.65878C3.54074 8.3583 3.16862 8.13937 2.76001 8.02267L0.862673 7.48067C0.758276 7.45076 0.666454 7.38768 0.601088 7.30096C0.535722 7.21424 0.500366 7.1086 0.500366 7C0.500366 6.8914 0.535722 6.78576 0.601088 6.69904C0.666454 6.61232 0.758276 6.54924 0.862673 6.51933L2.76001 5.97733C3.16862 5.86063 3.54074 5.6417 3.84122 5.34122C4.14171 5.04073 4.36064 4.66861 4.47734 4.26L5.01934 2.36267C5.04918 2.2582 5.11223 2.1663 5.19896 2.10087C5.28568 2.03543 5.39136 2.00002 5.50001 2ZM11.5 7.7591e-08C11.6116 -6.20408e-05 11.7199 0.0371759 11.8079 0.105791C11.8958 0.174406 11.9583 0.270457 11.9853 0.378667L12.1573 1.06933C12.3147 1.696 12.804 2.18533 13.4307 2.34267L14.1213 2.51467C14.2298 2.54152 14.3261 2.6039 14.3949 2.69187C14.4637 2.77983 14.5011 2.88831 14.5011 3C14.5011 3.11169 14.4637 3.22017 14.3949 3.30813C14.3261 3.3961 14.2298 3.45848 14.1213 3.48533L13.4307 3.65733C12.804 3.81467 12.3147 4.304 12.1573 4.93067L11.9853 5.62133C11.9585 5.72975 11.8961 5.82605 11.8081 5.89489C11.7202 5.96372 11.6117 6.00112 11.5 6.00112C11.3883 6.00112 11.2798 5.96372 11.1919 5.89489C11.1039 5.82605 11.0415 5.72975 11.0147 5.62133L10.8427 4.93067C10.7657 4.62295 10.6066 4.34193 10.3824 4.11765C10.1581 3.89337 9.87705 3.73426 9.56934 3.65733L8.87867 3.48533C8.77026 3.45848 8.67395 3.3961 8.60512 3.30813C8.53629 3.22017 8.49889 3.11169 8.49889 3C8.49889 2.88831 8.53629 2.77983 8.60512 2.69187C8.67395 2.6039 8.77026 2.54152 8.87867 2.51467L9.56934 2.34267C9.87705 2.26574 10.1581 2.10663 10.3824 1.88235C10.6066 1.65807 10.7657 1.37705 10.8427 1.06933L11.0147 0.378667C11.0417 0.270457 11.1042 0.174406 11.1922 0.105791C11.2801 0.0371759 11.3885 -6.20408e-05 11.5 7.7591e-08ZM10.5 9C10.605 8.99994 10.7074 9.03294 10.7926 9.09433C10.8778 9.15572 10.9415 9.24237 10.9747 9.342L11.2373 10.1307C11.3373 10.4287 11.5707 10.6633 11.8693 10.7627L12.658 11.026C12.7573 11.0593 12.8436 11.123 12.9048 11.2081C12.966 11.2931 12.9989 11.3952 12.9989 11.5C12.9989 11.6048 12.966 11.7069 12.9048 11.7919C12.8436 11.877 12.7573 11.9407 12.658 11.974L11.8693 12.2373C11.5713 12.3373 11.3367 12.5707 11.2373 12.8693L10.974 13.658C10.9407 13.7573 10.877 13.8436 10.7919 13.9048C10.7069 13.966 10.6048 13.9989 10.5 13.9989C10.3952 13.9989 10.2931 13.966 10.2081 13.9048C10.123 13.8436 10.0593 13.7573 10.026 13.658L9.76267 12.8693C9.71357 12.7222 9.6309 12.5885 9.52121 12.4788C9.41152 12.3691 9.27782 12.2864 9.13067 12.2373L8.34201 11.974C8.2427 11.9407 8.15637 11.877 8.09521 11.7919C8.03404 11.7069 8.00114 11.6048 8.00114 11.5C8.00114 11.3952 8.03404 11.2931 8.09521 11.2081C8.15637 11.123 8.2427 11.0593 8.34201 11.026L9.13067 10.7627C9.42867 10.6627 9.66334 10.4293 9.76267 10.1307L10.026 9.342C10.0592 9.24248 10.1228 9.1559 10.2078 9.09453C10.2929 9.03315 10.3951 9.00008 10.5 9Z"
+                fill="currentColor" />
+            </svg>
+            Send Password-free Login Link
+          </a>
+        </div>
+      </div>
+
+      <!-- Create account block -->
+      <div class="h-fit mt-4 flex bg-[#F7F7F7] rounded-lg">
+        <div class="w-full px-4 py-6">
+          <!-- Header -->
+          <h2 class="font-bold">Create account</h2>
+
+          <p class="text-sm mt-4">
+            Select which type of account you&#039;d like to sign up for:
+          </p>
+
+          <!-- Buttons Container -->
+          <div class="pt-4 flex flex-col gap-2 text-sm">
+            <!-- Provider Button -->
+            <a class="w-full rounded-md border border-gray-200 bg-white text-[#333] flex justify-between items-center gap-2 cursor-pointer hover:bg-gray-50"
+              href="https://app.ondate.com/profile/select-type">
+              <span class="p-3 font-bold">I am Provider</span>
+              <span class="flex items-center gap-2 p-3 cursor-pointer" x-data=""
+                @click.stop.prevent="$dispatch('open-provider-modal')">
+                <span class="text-gray-400">
+                  <svg width="20" height="20" viewBox="1 1 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M13 16H12V12H11M12 8H12.01M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="text-sm text-gray-400 font-normal">
+                  What’s included
+                </span>
+              </span>
+            </a>
+
+            <!-- Agency Button -->
+            <a class="w-full rounded-md border border-gray-200 bg-white text-[#333] flex justify-between items-center gap-2 cursor-pointer hover:bg-gray-50"
+              href="https://app.ondate.com/auth/register/agency">
+              <span class="p-3 font-bold">I am Agency</span>
+              <span class="flex items-center gap-2 p-3 cursor-pointer" x-data=""
+                @click.stop.prevent="$dispatch('open-agency-modal')">
+                <span class="text-gray-400">
+                  <svg width="20" height="20" viewBox="1 1 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M13 16H12V12H11M12 8H12.01M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="text-sm text-gray-400 font-normal">
+                  What’s included
+                </span>
+              </span>
+            </a>
+
+            <!-- Visitor Button -->
+            <a class="w-full rounded-md border border-gray-200 bg-white text-[#333] flex justify-between items-center gap-2 cursor-pointer hover:bg-gray-50"
+              href="https://app.ondate.com/auth/register">
+              <span class="p-3 font-bold">I am Visitor</span>
+              <span class="flex items-center gap-2 p-3 cursor-pointer" x-data=""
+                @click.stop.prevent="$dispatch('open-visitor-modal')">
+                <span class="text-gray-400">
+                  <svg width="20" height="20" viewBox="1 1 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M13 16H12V12H11M12 8H12.01M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="text-sm text-gray-400 font-normal">
+                  What’s included
+                </span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Provider Modal -->
+      <div x-data="{
+     open: false
+   }" @open-provider-modal.window="open = true">
+        <!-- Modal -->
+        <div x-show="open" style="display: none" x-on:keydown.escape.prevent.stop="open = false" role="dialog"
+          aria-modal="true" class="fixed inset-0 z-[1050] bg-black bg-opacity-70 overflow-y-hidden ">
+          <!-- Overlay -->
+          <div x-show="open" x-transition.opacity class="fixed  "></div>
+
+          <!-- Panel -->
+          <div x-show="open" x-transition:enter="transition ease-out duration-100 transform"
+            x-transition:enter-start="translate-t-full opacity-0" x-transition:enter-end="translate-b-0 opacity-100"
+            x-transition:leave="transition ease-in duration-100 transform"
+            x-transition:leave-start="translate-t-0 opacity-100" x-transition:leave-end="translate-y-full opacity-0"
+            class="relative flex h-screen-custom items-end justify-center" @click="open = false">
+
+            <div x-on:click.stop x-trap.noscroll.inert="open"
+              class="border border-gray-300 relative w-full max-w-2xl overflow-y-hidden rounded-tl-3xl rounded-tr-3xl bg-white shadow-lg  transform transition-transform">
+
+              <div class="flex justify-center">
+                <div class="p-2">
+                  <span class="block w-8 h-1 rounded-xl bg-gray-400"></span>
+                </div>
+              </div>
+
+              <div class="h-full flex flex-col">
+
+                <div class="overflow-y-auto">
+                  <div class="max-h-[80vh] overflow-y-auto">
+                    <div class="rounded-lg p-4">
+                      <div class="flex items-center gap-4">
+                        <div>
+                          <svg width="56" height="56" viewBox="0 0 56 56" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_15285_15888)">
+                              <path
+                                d="M34.1251 41.1243C34.2981 41.1242 34.4672 41.0729 34.6111 40.9768C34.7549 40.8806 34.8671 40.744 34.9333 40.5841C34.9995 40.4242 35.0168 40.2483 34.9831 40.0786C34.9493 39.9089 34.866 39.753 34.7437 39.6307C33.8172 38.5946 33.288 37.2637 33.2501 35.8743C33.2227 35.4106 33.2963 34.9464 33.4658 34.5139C33.6353 34.0814 33.8967 33.6908 34.2318 33.3692C35.5978 33.8746 37.0436 34.1304 38.5001 34.1243C41.2686 34.1243 42.0001 32.4075 42.0001 31.4993V30.6243C42.0001 30.4194 41.9282 30.2209 41.7969 30.0636C41.6656 29.9062 41.4833 29.8 41.2817 29.7633C41.2431 29.6734 41.2138 29.5799 41.1942 29.4842C41.4478 29.33 41.656 29.1114 41.7976 28.8505C41.9392 28.5897 42.009 28.2959 42.0001 27.9993V26.8802L44.0266 26.2047C44.2009 26.1466 44.3525 26.0352 44.4599 25.8861C44.5673 25.7371 44.6251 25.558 44.6251 25.3743V24.4993C44.5727 23.5232 44.2152 22.5882 43.6031 21.8262C43.1961 21.3441 42.9426 20.7515 42.8751 20.1243C42.8477 19.808 42.9245 19.4915 43.0938 19.223C43.4526 18.5668 43.7501 17.8493 43.7501 15.7493C43.7513 14.5863 43.4791 13.4393 42.9555 12.4009C42.4319 11.3625 41.6715 10.4617 40.7357 9.77128C40.5428 9.64202 40.3065 9.59466 40.0788 9.63962C39.851 9.68459 39.6504 9.81818 39.5212 10.011C39.3919 10.2039 39.3446 10.4402 39.3895 10.6679C39.4345 10.8957 39.5681 11.0963 39.7609 11.2255C40.4597 11.754 41.0258 12.438 41.4144 13.2231C41.8031 14.0083 42.0036 14.8732 42.0001 15.7493C42.0001 17.5754 41.7656 18.005 41.5626 18.383C41.2503 18.9085 41.0983 19.5136 41.1251 20.1243C41.1774 21.1004 41.5349 22.0354 42.1471 22.7974C42.554 23.2794 42.8075 23.8721 42.8751 24.4993V24.7434L40.8486 25.4189C40.6743 25.477 40.5226 25.5884 40.4152 25.7374C40.3078 25.8865 40.25 26.0656 40.2501 26.2493V27.9993C40.018 27.9993 39.7954 28.0915 39.6313 28.2556C39.4673 28.4197 39.3751 28.6422 39.3751 28.8743C39.3418 29.3053 39.4028 29.7383 39.554 30.1433C39.7051 30.5483 39.9426 30.9154 40.2501 31.2193V31.4993C40.2404 31.6244 40.1101 32.3743 38.5001 32.3743C37.1315 32.3951 35.7739 32.1267 34.5162 31.5868C34.3947 31.5261 34.2608 31.4945 34.1251 31.4945C33.9893 31.4945 33.8554 31.5261 33.7339 31.5868C33.0046 32.0283 32.4106 32.6616 32.0166 33.4177C31.6227 34.1738 31.444 35.0236 31.5001 35.8743C31.5342 37.7285 32.2482 39.5055 33.5064 40.8679C33.6705 41.032 33.893 41.1242 34.1251 41.1243Z"
+                                fill="#667085" />
+                              <path
+                                d="M7.875 56.0007C11.606 56.0007 14.2467 53.9095 15.3125 50.112C15.3435 50.0013 15.3525 49.8856 15.3388 49.7715C15.3251 49.6574 15.2891 49.5471 15.2328 49.4469C15.1764 49.3467 15.101 49.2586 15.0106 49.1876C14.9202 49.1166 14.8168 49.0641 14.7061 49.0331C14.5955 49.0021 14.4798 48.9931 14.3657 49.0068C14.2516 49.0205 14.1413 49.0565 14.0411 49.1128C13.9409 49.1691 13.8528 49.2446 13.7818 49.335C13.7108 49.4253 13.6583 49.5288 13.6273 49.6395C12.7689 52.6993 10.8334 54.2507 7.875 54.2507C7.64294 54.2507 7.42038 54.3429 7.25628 54.507C7.09219 54.6711 7 54.8936 7 55.1257C7 55.3578 7.09219 55.5803 7.25628 55.7444C7.42038 55.9085 7.64294 56.0007 7.875 56.0007ZM11.4065 35.7996C10.1861 31.2634 9.58682 26.5826 9.625 21.8853C9.62373 21.77 9.64528 21.6555 9.68841 21.5485C9.73154 21.4415 9.7954 21.3441 9.87631 21.2619C9.95723 21.1797 10.0536 21.1143 10.1599 21.0695C10.2662 21.0246 10.3803 21.0013 10.4956 21.0007H10.5C10.7304 21.0007 10.9515 21.0916 11.1153 21.2536C11.2792 21.4156 11.3725 21.6357 11.375 21.8661C11.3343 26.4129 11.9109 30.9441 13.0891 35.3358C13.1195 35.4467 13.1278 35.5624 13.1135 35.6764C13.0992 35.7904 13.0625 35.9005 13.0056 36.0004C12.9488 36.1003 12.8728 36.1879 12.782 36.2584C12.6912 36.3289 12.5875 36.3808 12.4766 36.4112C12.4011 36.4323 12.3231 36.4429 12.2447 36.4427C12.054 36.4415 11.8689 36.378 11.7176 36.2619C11.5663 36.1458 11.457 35.9835 11.4065 35.7996ZM13.3499 10.3371C13.2563 10.2697 13.177 10.1845 13.1165 10.0864C13.056 9.98827 13.0155 9.87915 12.9973 9.76532C12.979 9.65149 12.9835 9.53518 13.0104 9.42307C13.0373 9.31097 13.086 9.20528 13.1539 9.11208C19.6718 0.103955 32.6987 0.000705023 33.25 0.000705023C36.5424 -0.0299344 39.7666 0.938746 42.497 2.77883C42.5933 2.84309 42.676 2.92584 42.7401 3.02227C42.8042 3.11871 42.8486 3.22692 42.8705 3.34062C42.8925 3.45432 42.8917 3.57125 42.8682 3.68464C42.8447 3.79804 42.7988 3.90562 42.7334 4.00117C42.668 4.09672 42.5842 4.17833 42.487 4.24127C42.3898 4.3042 42.281 4.34722 42.1671 4.36781C42.0531 4.38841 41.9362 4.38618 41.8231 4.36125C41.71 4.33631 41.603 4.28918 41.5083 4.22258C39.0743 2.57097 36.1911 1.70799 33.25 1.75071C33.124 1.75071 20.5625 1.86271 14.5714 10.1385C14.504 10.232 14.4188 10.3113 14.3207 10.3718C14.2226 10.4323 14.1134 10.4729 13.9996 10.4911C13.8858 10.5093 13.7695 10.5048 13.6574 10.4779C13.5453 10.4511 13.4396 10.4023 13.3464 10.3345L13.3499 10.3371ZM45.5446 55.4022C45.5083 55.2932 45.4938 55.178 45.502 55.0634C45.5101 54.9487 45.5408 54.8368 45.5922 54.734C45.6437 54.6312 45.7149 54.5396 45.8017 54.4643C45.8886 54.389 45.9894 54.3316 46.0985 54.2953C46.1186 54.2883 48.125 53.3836 48.125 48.1257C48.1059 45.9261 47.3862 43.7898 46.0705 42.027C44.5722 39.9898 43.7597 37.5295 43.75 35.0007C43.75 32.0257 44.7072 29.8505 45.7205 27.5466C47.2943 24.4312 48.1177 20.991 48.125 17.5007C48.1251 16.3816 48.019 15.2651 47.8083 14.1661C47.7753 13.9431 47.8298 13.716 47.9602 13.5321C48.0906 13.3482 48.287 13.2218 48.5083 13.1791C48.7297 13.1365 48.959 13.1809 49.1484 13.3032C49.3378 13.4254 49.4727 13.6161 49.525 13.8353C49.7574 15.0433 49.8745 16.2706 49.875 17.5007C49.8656 21.2334 48.992 24.9132 47.3226 28.2518C46.3444 30.4743 45.5 32.3941 45.5 35.0007C45.5191 37.2003 46.2388 39.3366 47.5545 41.0995C49.0528 43.1366 49.8653 45.5969 49.875 48.1257C49.875 54.6882 46.9814 55.8458 46.6515 55.9561C46.5425 55.9924 46.4273 56.0069 46.3127 55.9987C46.198 55.9906 46.0861 55.9599 45.9833 55.9085C45.8805 55.857 45.7889 55.7858 45.7136 55.699C45.6383 55.6121 45.5809 55.5113 45.5446 55.4022ZM44.5375 54.2507C44.4224 54.2398 44.3106 54.2061 44.2085 54.1517C44.1065 54.0973 44.0162 54.0232 43.943 53.9337C43.8698 53.8442 43.815 53.7411 43.7819 53.6303C43.7488 53.5195 43.7379 53.4032 43.75 53.2882C43.7824 52.9653 44.422 45.3458 33.9876 43.7402C22.5164 41.9753 22.6975 30.9118 22.75 29.777C22.5651 27.445 22.9851 25.1047 23.9695 22.9826C24.9539 20.8605 26.4694 19.0283 28.3693 17.6635C32.1148 14.882 35.2954 11.4116 37.7405 7.43821C37.8567 7.23874 38.0471 7.09328 38.27 7.03353C38.493 6.97377 38.7306 7.00456 38.931 7.11918C39.1314 7.23381 39.2783 7.42297 39.3399 7.64548C39.4014 7.86798 39.3725 8.10578 39.2595 8.30708C36.7011 12.5097 33.3462 16.1719 29.3834 19.088C27.7284 20.2771 26.4085 21.8736 25.5517 23.7227C24.6949 25.5717 24.3303 27.6108 24.493 29.6422C24.5002 29.7003 24.5017 29.7589 24.4974 29.8172C24.4659 30.2486 23.8394 40.4047 34.258 42.0121C46.3138 43.8653 45.5052 53.367 45.4956 53.4632C45.4739 53.679 45.3728 53.8791 45.212 54.0246C45.0511 54.1701 44.8419 54.2507 44.625 54.2507C44.5959 54.2524 44.5666 54.2524 44.5375 54.2507Z"
+                                fill="#667085" />
+                              <path
+                                d="M6.125 13.125C9.58562 13.125 9.625 8.925 9.625 8.75C9.625 8.51794 9.71719 8.29538 9.88128 8.13128C10.0454 7.96719 10.2679 7.875 10.5 7.875C10.7321 7.875 10.9546 7.96719 11.1187 8.13128C11.2828 8.29538 11.375 8.51794 11.375 8.75C11.375 8.925 11.4144 13.125 14.875 13.125C15.1071 13.125 15.3296 13.2172 15.4937 13.3813C15.6578 13.5454 15.75 13.7679 15.75 14C15.75 14.2321 15.6578 14.4546 15.4937 14.6187C15.3296 14.7828 15.1071 14.875 14.875 14.875C11.4362 14.875 11.375 19.075 11.375 19.25C11.3694 19.314 11.3565 19.3771 11.3365 19.4381C11.3304 19.4893 11.3202 19.54 11.3059 19.5895C11.2436 19.6826 11.1809 19.7753 11.1178 19.8678C11.0678 19.9102 11.0132 19.9469 10.955 19.9771C10.919 20.006 10.8807 20.0317 10.8404 20.0541C10.7329 20.1005 10.6171 20.1246 10.5 20.125C10.2679 20.125 10.0454 20.0328 9.88128 19.8687C9.71719 19.7046 9.625 19.4821 9.625 19.25C9.625 19.075 9.58562 14.875 6.125 14.875C5.89294 14.875 5.67038 14.7828 5.50628 14.6187C5.34219 14.4546 5.25 14.2321 5.25 14C5.25 13.7679 5.34219 13.5454 5.50628 13.3813C5.67038 13.2172 5.89294 13.125 6.125 13.125ZM10.5 15.7351C10.8572 15.051 11.366 14.4575 11.9875 14C11.366 13.5425 10.8572 12.949 10.5 12.2649C10.1428 12.949 9.634 13.5425 9.0125 14C9.634 14.4575 10.1428 15.051 10.5 15.7351ZM11.375 40.25C14.8356 40.25 14.875 36.05 14.875 35.875C14.875 35.6429 14.9672 35.4204 15.1313 35.2563C15.2954 35.0922 15.5179 35 15.75 35C15.9821 35 16.2046 35.0922 16.3687 35.2563C16.5328 35.4204 16.625 35.6429 16.625 35.875C16.625 36.05 16.6644 40.25 20.125 40.25C20.3571 40.25 20.5796 40.3422 20.7437 40.5063C20.9078 40.6704 21 40.8929 21 41.125C21 41.3571 20.9078 41.5796 20.7437 41.7437C20.5796 41.9078 20.3571 42 20.125 42C16.6862 42 16.625 46.2 16.625 46.375C16.6194 46.439 16.6065 46.5021 16.5865 46.5631C16.5804 46.6143 16.5702 46.665 16.5559 46.7145C16.4936 46.8076 16.4309 46.9003 16.3678 46.9928C16.3178 47.0352 16.2632 47.0719 16.205 47.1021C16.169 47.131 16.1307 47.1567 16.0904 47.1791C15.9829 47.2255 15.8671 47.2496 15.75 47.25C15.5179 47.25 15.2954 47.1578 15.1313 46.9937C14.9672 46.8296 14.875 46.6071 14.875 46.375C14.875 46.2 14.8356 42 11.375 42C11.1429 42 10.9204 41.9078 10.7563 41.7437C10.5922 41.5796 10.5 41.3571 10.5 41.125C10.5 40.8929 10.5922 40.6704 10.7563 40.5063C10.9204 40.3422 11.1429 40.25 11.375 40.25ZM15.75 42.8601C16.1072 42.176 16.616 41.5826 17.2375 41.125C16.616 40.6674 16.1072 40.074 15.75 39.3899C15.3928 40.074 14.884 40.6674 14.2625 41.125C14.884 41.5826 15.3928 42.176 15.75 42.8601ZM42 6.125C45.4606 6.125 45.5 1.925 45.5 1.75C45.5 1.51794 45.5922 1.29538 45.7563 1.13128C45.9204 0.967187 46.1429 0.875 46.375 0.875C46.6071 0.875 46.8296 0.967187 46.9937 1.13128C47.1578 1.29538 47.25 1.51794 47.25 1.75C47.25 1.925 47.2894 6.125 50.75 6.125C50.9821 6.125 51.2046 6.21719 51.3687 6.38128C51.5328 6.54538 51.625 6.76794 51.625 7C51.625 7.23206 51.5328 7.45462 51.3687 7.61872C51.2046 7.78281 50.9821 7.875 50.75 7.875C47.3112 7.875 47.25 12.075 47.25 12.25C47.2444 12.314 47.2315 12.3771 47.2115 12.4381C47.2054 12.4893 47.1952 12.54 47.1809 12.5895C47.1527 12.6416 47.1196 12.6908 47.082 12.7365C47.0567 12.7827 47.0274 12.8266 46.9945 12.8678C46.9446 12.9102 46.89 12.9469 46.8317 12.9771C46.7958 13.006 46.7574 13.0317 46.7171 13.0541C46.6091 13.1007 46.4927 13.1249 46.375 13.125C46.1429 13.125 45.9204 13.0328 45.7563 12.8687C45.5922 12.7046 45.5 12.4821 45.5 12.25C45.5 12.075 45.4606 7.875 42 7.875C41.7679 7.875 41.5454 7.78281 41.3813 7.61872C41.2172 7.45462 41.125 7.23206 41.125 7C41.125 6.76794 41.2172 6.54538 41.3813 6.38128C41.5454 6.21719 41.7679 6.125 42 6.125ZM46.375 8.73512C46.7322 8.05102 47.241 7.45755 47.8625 7C47.241 6.54245 46.7322 5.94898 46.375 5.26488C46.0178 5.94898 45.509 6.54245 44.8875 7C45.509 7.45755 46.0178 8.05102 46.375 8.73512Z"
+                                fill="#FF0081" />
+                            </g>
+                            <defs>
+                              <clipPath id="clip0_15285_15888">
+                                <rect width="56" height="56" fill="white" />
+                              </clipPath>
+                            </defs>
+                          </svg>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                          <h2 class="text-xl text-gray-900 font-bold leading-none">Provider
+                          </h2>
+                          <p>Get Seen. Get Booked. Get Paid.</p>
+                        </div>
+                      </div>
+
+                      <div class="-mx-4 my-4 border-t border-gray-300"></div>
+
+                      <ul class="list-disc pl-5 space-y-1 mb-4">
+                        <li>Create a profile with photos and service details</li>
+                        <li>Set your own rules, pricing, and availability</li>
+                        <li>Rank higher by upgrading to VIP or Premium</li>
+                        <li>Track visits and views with live stats</li>
+                        <li>Enjoy bonus perks and special promotions</li>
+                      </ul>
+
+                      <div class="bg-white rounded-lg p-3 mb-4 border border-main">
+                        <p class="mb-2 font-semibold">Boost your listings</p>
+                        <ul>
+
+                          <li class="flex gap-2 mb-2">
+                            <div>
+                              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7.85226 9.6305L3.72781 4.36328L1.66003 9.6305H7.85226Z" fill="#F4900C" />
+                                <path d="M9.94335 3.21875L6.29724 10.1015H13.5889L9.94335 3.21875Z" fill="#F4900C" />
+                                <path d="M12.1033 9.6305L16.2277 4.36328L18.2955 9.6305H12.1033Z" fill="#F4900C" />
+                                <path
+                                  d="M15.905 8.58378L13.2483 2.10212L9.98167 8.58434L9.97778 8.58601L9.97389 8.58378L6.70722 2.10156L4.05056 8.58378C2.30944 6.16323 0.688889 4.61267 0.688889 4.61267C0.688889 4.61267 1.64444 11.6727 1.64444 18.4782H18.3111C18.3111 11.6727 19.2667 4.61267 19.2667 4.61267C19.2667 4.61267 17.6461 6.16323 15.905 8.58378Z"
+                                  fill="#FFCC4D" />
+                                <path
+                                  d="M9.95389 14.4161C11.0855 14.4161 12.0028 13.4988 12.0028 12.3672C12.0028 11.2357 11.0855 10.3184 9.95389 10.3184C8.82232 10.3184 7.905 11.2357 7.905 12.3672C7.905 13.4988 8.82232 14.4161 9.95389 14.4161Z"
+                                  fill="#5C913B" />
+                                <path
+                                  d="M14.6795 13.7073C15.4195 13.7073 16.0195 13.1074 16.0195 12.3673C16.0195 11.6273 15.4195 11.0273 14.6795 11.0273C13.9394 11.0273 13.3395 11.6273 13.3395 12.3673C13.3395 13.1074 13.9394 13.7073 14.6795 13.7073Z"
+                                  fill="#981CEB" />
+                                <path
+                                  d="M18.2289 13.4703C18.8382 13.4703 19.3322 12.9764 19.3322 12.367C19.3322 11.7577 18.8382 11.2637 18.2289 11.2637C17.6195 11.2637 17.1256 11.7577 17.1256 12.367C17.1256 12.9764 17.6195 13.4703 18.2289 13.4703Z"
+                                  fill="#DD2E44" />
+                                <path
+                                  d="M5.22782 13.7073C5.96788 13.7073 6.56782 13.1074 6.56782 12.3673C6.56782 11.6273 5.96788 11.0273 5.22782 11.0273C4.48776 11.0273 3.88782 11.6273 3.88782 12.3673C3.88782 13.1074 4.48776 13.7073 5.22782 13.7073Z"
+                                  fill="#981CEB" />
+                                <path
+                                  d="M1.67833 13.4703C2.28768 13.4703 2.78166 12.9764 2.78166 12.367C2.78166 11.7577 2.28768 11.2637 1.67833 11.2637C1.06898 11.2637 0.574997 11.7577 0.574997 12.367C0.574997 12.9764 1.06898 13.4703 1.67833 13.4703Z"
+                                  fill="#DD2E44" />
+                                <path
+                                  d="M18.3111 19.0341H1.64442C1.33776 19.0341 1.08887 18.7858 1.08887 18.4786C1.08887 18.1713 1.33776 17.923 1.64442 17.923H18.3111C18.6183 17.923 18.8666 18.1713 18.8666 18.4786C18.8666 18.7858 18.6183 19.0341 18.3111 19.0341ZM18.3111 17.0974H1.64442C1.33776 17.0974 1.08887 16.8491 1.08887 16.5419C1.08887 16.2347 1.33776 15.9863 1.64442 15.9863H18.3111C18.6183 15.9863 18.8666 16.2347 18.8666 16.5419C18.8666 16.8491 18.6183 17.0974 18.3111 17.0974Z"
+                                  fill="#FFAC33" />
+                                <path
+                                  d="M0.781667 5.39341C1.21337 5.39341 1.56333 5.04345 1.56333 4.61174C1.56333 4.18004 1.21337 3.83008 0.781667 3.83008C0.349964 3.83008 0 4.18004 0 4.61174C0 5.04345 0.349964 5.39341 0.781667 5.39341Z"
+                                  fill="#FFCC4D" />
+                                <path
+                                  d="M3.72777 5.02562C4.09351 5.02562 4.39 4.72913 4.39 4.36339C4.39 3.99766 4.09351 3.70117 3.72777 3.70117C3.36204 3.70117 3.06555 3.99766 3.06555 4.36339C3.06555 4.72913 3.36204 5.02562 3.72777 5.02562Z"
+                                  fill="#F4900C" />
+                                <path
+                                  d="M6.70718 3.09355C7.25455 3.09355 7.69829 2.64981 7.69829 2.10244C7.69829 1.55506 7.25455 1.11133 6.70718 1.11133C6.1598 1.11133 5.71606 1.55506 5.71606 2.10244C5.71606 2.64981 6.1598 3.09355 6.70718 3.09355Z"
+                                  fill="#FFCC4D" />
+                                <path
+                                  d="M19.1739 5.39341C19.6056 5.39341 19.9555 5.04345 19.9555 4.61174C19.9555 4.18004 19.6056 3.83008 19.1739 3.83008C18.7422 3.83008 18.3922 4.18004 18.3922 4.61174C18.3922 5.04345 18.7422 5.39341 19.1739 5.39341Z"
+                                  fill="#FFCC4D" />
+                                <path
+                                  d="M16.2278 5.02562C16.5935 5.02562 16.89 4.72913 16.89 4.36339C16.89 3.99766 16.5935 3.70117 16.2278 3.70117C15.862 3.70117 15.5656 3.99766 15.5656 4.36339C15.5656 4.72913 15.862 5.02562 16.2278 5.02562Z"
+                                  fill="#F4900C" />
+                                <path
+                                  d="M13.2483 3.09355C13.7957 3.09355 14.2394 2.64981 14.2394 2.10244C14.2394 1.55506 13.7957 1.11133 13.2483 1.11133C12.7009 1.11133 12.2572 1.55506 12.2572 2.10244C12.2572 2.64981 12.7009 3.09355 13.2483 3.09355Z"
+                                  fill="#FFCC4D" />
+                                <path
+                                  d="M9.94338 4.21074C10.4908 4.21074 10.9345 3.767 10.9345 3.21963C10.9345 2.67225 10.4908 2.22852 9.94338 2.22852C9.39601 2.22852 8.95227 2.67225 8.95227 3.21963C8.95227 3.767 9.39601 4.21074 9.94338 4.21074Z"
+                                  fill="#F4900C" />
+                              </svg>
+                            </div>
+                            <div>
+                              <p>
+                                <strong>
+                                  VIP:
+                                </strong>
+                                Get top search priority, a VIP badge, and more client
+                                attention.
+                              </p>
+                              <p class="text-gray-500">
+                                From $20/mo per listing
+                              </p>
+                            </div>
+                          </li>
+
+                          <li class="flex gap-2 mb-2">
+                            <div>
+                              <svg width="20" height="24" viewBox="0 0 20 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7.22222 3.66797H3.88889L0 8.66797H5.55556L7.22222 3.66797Z" fill="#BDDDF4" />
+                                <path d="M20.0001 8.66797L16.1112 3.66797H12.7778L14.4445 8.66797H20.0001Z"
+                                  fill="#5DADEC" />
+                                <path d="M14.4444 8.66797H20L10 20.3346L14.4444 8.66797Z" fill="#4289C1" />
+                                <path
+                                  d="M5.55556 8.66797H0L10 20.3346L5.55556 8.66797ZM7.22222 3.66797L5.55556 8.66797H14.4444L12.7778 3.66797H7.22222Z"
+                                  fill="#8CCAF7" />
+                                <path d="M9.99999 20.3346L5.55554 8.66797H14.4444L9.99999 20.3346Z" fill="#5DADEC" />
+                              </svg>
+                            </div>
+                            <div>
+                              <p>
+                                <strong>
+                                  Premium:
+                                </strong>
+                                Show up in top listings and build client trust.
+                              </p>
+                              <p class="text-gray-500">
+                                From $15/mo per listing
+                              </p>
+                            </div>
+                          </li>
+
+                          <li class="flex gap-2 mb-2">
+                            <div>
+                              <svg width="20" height="24" viewBox="0 0 20 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                  d="M0.0151062 11.7146L4.5829 7.71484L13.7185 8.28624L14.2895 17.4286L10.2926 21.9998C10.2926 21.9998 10.2932 18.572 6.8668 15.143C3.44038 11.7141 0.0151062 11.7146 0.0151062 11.7146Z"
+                                  fill="#A0041E" />
+                                <path
+                                  d="M1.11384e-05 21.998C1.11384e-05 21.998 -0.0205439 17.4388 1.70437 15.7126C3.42928 13.9864 8.00907 14.1053 8.00907 14.1053C8.00907 14.1053 8.00849 18.5696 6.29557 20.2838C4.58265 21.998 1.11384e-05 21.998 1.11384e-05 21.998Z"
+                                  fill="#FFAC33" />
+                                <path
+                                  d="M4.58272 19.7118C5.84409 19.7118 6.86662 18.6885 6.86662 17.4262C6.86662 16.1639 5.84409 15.1406 4.58272 15.1406C3.32136 15.1406 2.29883 16.1639 2.29883 17.4262C2.29883 18.6885 3.32136 19.7118 4.58272 19.7118Z"
+                                  fill="#FFCC4D" />
+                                <path
+                                  d="M19.9992 2C19.9992 2 14.2895 2 7.43776 7.71399C4.01192 10.571 4.01192 15.7136 5.15387 16.8564C6.29581 17.9992 11.4346 17.9992 14.2895 14.5708C19.9992 7.71399 19.9992 2 19.9992 2Z"
+                                  fill="#55ACEE" />
+                                <path
+                                  d="M14.8605 4.85547C13.9338 4.85547 13.1402 5.4103 12.7816 6.20397C13.0682 6.07426 13.384 5.99827 13.7186 5.99827C14.9799 5.99827 16.0025 7.02164 16.0025 8.28386C16.0025 8.6187 15.9265 8.93468 15.7975 9.22095C16.5906 8.86269 17.1444 8.06844 17.1444 7.14106C17.1444 5.87884 16.1218 4.85547 14.8605 4.85547Z"
+                                  fill="black" />
+                                <path
+                                  d="M4.01196 17.9977C4.01196 17.9977 4.01196 15.7121 4.58294 15.1407C5.15391 14.5693 12.0062 8.85592 12.5766 9.42675C13.147 9.99758 7.43724 16.8549 6.86626 17.4263C6.29529 17.9977 4.01196 17.9977 4.01196 17.9977Z"
+                                  fill="#A0041E" />
+                              </svg>
+                            </div>
+                            <div>
+                              <p>
+                                <strong>
+                                  Boost:
+                                </strong>
+                                Temporarily push your profile to the top of search.
+                              </p>
+                              <p class="text-gray-500">
+                                From $1 per listing
+                              </p>
+                            </div>
+                          </li>
+
+                          <li class="flex gap-2 mb-2">
+                            <div>
+                              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                  d="M16.0218 9.79828C15.4735 10.3783 15.1146 11.5021 15.223 12.2943L15.7185 15.8725C15.8279 16.6653 15.3291 17.0319 14.6096 16.6886L11.3592 15.1353C10.6398 14.7909 9.46593 14.7959 8.74817 15.1453L5.51162 16.7241C4.79442 17.0736 4.29333 16.7097 4.39666 15.9175L4.86497 12.3349C4.9683 11.5421 4.60109 10.4216 4.04834 9.8455L1.55176 7.24114C0.998441 6.66505 1.18788 6.0734 1.97119 5.9273L5.50995 5.26732C6.29326 5.12121 7.241 4.42402 7.6171 3.71793L9.31204 0.530818C9.68703 -0.175269 10.3059 -0.176935 10.6859 0.525818L12.4053 3.6996C12.7864 4.40235 13.7386 5.09233 14.5241 5.23177L18.0673 5.86563C18.8517 6.00563 19.0456 6.59561 18.4973 7.17614L16.0218 9.79828Z"
+                                  fill="#FFAC33" />
+                                <path
+                                  d="M5.43495 1.21081C6.00327 1.99578 6.7938 3.94238 6.38881 4.23681C5.98438 4.5318 4.38499 3.17574 3.81668 2.39077C3.24892 1.60579 3.29725 0.908596 3.7439 0.583052C4.19055 0.256952 4.86608 0.426391 5.43495 1.21081ZM16.1835 2.39077C15.6157 3.17574 14.0163 4.53236 13.6108 4.23626C13.2058 3.94182 13.9969 1.99578 14.5657 1.21136C15.1341 0.425835 15.809 0.256397 16.2562 0.583052C16.7023 0.908596 16.7507 1.60579 16.1835 2.39077ZM9.23593 18.4935C9.23538 17.5236 9.7348 15.482 10.2365 15.482C10.7348 15.482 11.2353 17.5236 11.2348 18.493C11.2348 19.4635 10.7881 19.9996 10.2348 19.9985C9.68258 19.9996 9.23593 19.4641 9.23593 18.4935ZM18.224 13.3482C17.3045 13.0487 15.5252 11.941 15.6802 11.4621C15.834 10.9855 17.9229 11.1394 18.8412 11.4393C19.7606 11.7393 20.1306 12.331 19.9595 12.8593C19.7883 13.3871 19.1434 13.6482 18.224 13.3482ZM1.15732 11.4399C2.07674 11.1399 4.165 10.986 4.32055 11.4643C4.47388 11.9404 2.69394 13.0498 1.77563 13.3487C0.856778 13.6487 0.210133 13.3876 0.0406945 12.8599C-0.130411 12.3321 0.237354 11.7404 1.15732 11.4399Z"
+                                  fill="#FFD983" />
+                              </svg>
+                            </div>
+                            <div>
+                              <p>
+                                <strong>
+                                  VIP + Premium:
+                                </strong>
+                                All the perks in one powerful upgrade.
+                              </p>
+                              <p class="text-gray-500">
+                                From $35/mo per listing
+                              </p>
+                            </div>
+                          </li>
+                        </ul>
+                        <div class="-mx-3 border-b border-main"></div>
+                        <div class="bg-pink-50 -mx-3 -mb-3 p-4 rounded-b-lg">
+                          <div class="flex gap-2">
+                            <div>
+                              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                  d="M17.9167 16.9368C17.9167 18.098 16.9667 19.048 15.8056 19.048H4.19449C3.03337 19.048 2.08337 18.098 2.08337 16.9368V7.96463C2.08337 6.80352 3.03337 5.85352 4.19449 5.85352H15.8056C16.9667 5.85352 17.9167 6.80352 17.9167 7.96463V16.9368Z"
+                                  fill="#FDD888" />
+                                <path
+                                  d="M19.5 6.38064C19.5 7.54175 18.55 8.49175 17.3889 8.49175H2.61111C1.45 8.49175 0.5 7.54175 0.5 6.38064C0.5 5.21953 1.45 4.26953 2.61111 4.26953H17.3889C18.55 4.26953 19.5 5.21953 19.5 6.38064Z"
+                                  fill="#FDD888" />
+                                <path d="M2.08334 8.49219H17.9167V9.54774H2.08334V8.49219Z" fill="#FCAB40" />
+                                <path
+                                  d="M10.5278 2.1582H9.47225C8.59772 2.1582 7.88892 2.86701 7.88892 3.74154V19.0471H12.1111V3.74154C12.1111 2.86754 11.4023 2.1582 10.5278 2.1582Z"
+                                  fill="#DA2F47" />
+                                <path
+                                  d="M8.94444 4.27004C9.52499 4.27004 9.61102 3.99771 9.13497 3.66468L5.58724 1.18096C5.11119 0.847932 4.48683 0.987793 4.19866 1.49182L3.13466 3.35382C2.84649 3.85785 3.08611 4.27004 3.66666 4.27004H8.94444ZM11.0556 4.27004C10.475 4.27004 10.389 3.99771 10.865 3.66468L14.4133 1.18096C14.8888 0.847932 15.5137 0.987793 15.8019 1.49182L16.8659 3.35329C17.1535 3.85785 16.9139 4.27004 16.3333 4.27004H11.0556Z"
+                                  fill="#DA2F47" />
+                              </svg>
+                            </div>
+                            <div>
+                              <p class="font-bold">Welcome bonus: Verify your profile to
+                                get 1 week of VIP access — free!</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="box-border p-4 pb-8 bg-gray-100">
+                  <div class="flex gap-4">
+                    <button type="button" class="btn btn-secondary flex-1" @click="open = false">Cancel</button>
+                    <a href="https://app.ondate.com/profile/general" class="btn btn-primary flex-1 text-center">Continue
+                      as Provider</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agency Modal -->
+      <div x-data="{
+     open: false
+   }" @open-agency-modal.window="open = true">
+        <!-- Modal -->
+        <div x-show="open" style="display: none" x-on:keydown.escape.prevent.stop="open = false" role="dialog"
+          aria-modal="true" class="fixed inset-0 z-[1050] bg-black bg-opacity-70 overflow-y-hidden ">
+          <!-- Overlay -->
+          <div x-show="open" x-transition.opacity class="fixed  "></div>
+
+          <!-- Panel -->
+          <div x-show="open" x-transition:enter="transition ease-out duration-100 transform"
+            x-transition:enter-start="translate-t-full opacity-0" x-transition:enter-end="translate-b-0 opacity-100"
+            x-transition:leave="transition ease-in duration-100 transform"
+            x-transition:leave-start="translate-t-0 opacity-100" x-transition:leave-end="translate-y-full opacity-0"
+            class="relative flex h-screen-custom items-end justify-center" @click="open = false">
+
+            <div x-on:click.stop x-trap.noscroll.inert="open"
+              class="border border-gray-300 relative w-full max-w-2xl overflow-y-hidden rounded-tl-3xl rounded-tr-3xl bg-white shadow-lg  transform transition-transform">
+
+              <div class="flex justify-center">
+                <div class="p-2">
+                  <span class="block w-8 h-1 rounded-xl bg-gray-400"></span>
+                </div>
+              </div>
+
+              <div class="h-full flex flex-col">
+
+                <div class="overflow-y-auto">
+                  <div class="max-h-[80vh] overflow-y-auto">
+                    <div class="rounded-lg p-4">
+                      <div class="flex items-center gap-4">
+                        <div>
+                          <svg width="56" height="56" viewBox="0 0 56 56" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                              d="M17.675 17.4995C18.1125 17.412 18.4625 16.887 18.2875 16.4495C18.2 16.012 17.675 15.662 17.2375 15.837C15.4 16.2745 13.825 17.1495 12.5125 18.462C10.5875 20.387 9.625 22.837 9.625 25.5495C9.625 28.1745 10.675 30.712 12.5125 32.637L24.15 44.2745C25.2 45.3245 26.5125 45.8495 28 45.8495C29.4875 45.8495 30.8 45.3245 31.85 44.2745L36.3125 39.812C36.6625 39.462 36.6625 38.937 36.3125 38.587C35.9625 38.237 35.4375 38.237 35.0875 38.587L30.625 42.8745C29.925 43.5745 29.05 43.9245 28 43.9245C26.95 43.9245 26.075 43.5745 25.375 42.8745L13.825 31.3245C12.25 29.7495 11.375 27.6495 11.375 25.462C11.375 23.2745 12.25 21.1745 13.825 19.5995C14.875 18.5495 16.1875 17.8495 17.675 17.4995Z"
+                              fill="#667085" />
+                            <path
+                              d="M20.9125 17.3254C22.6625 17.5879 24.2375 18.3754 25.4625 19.6004L27.3875 21.5254C27.7375 21.8754 28.2625 21.8754 28.6125 21.5254L30.5375 19.6004C32.1125 18.0254 34.125 17.2379 36.4 17.2379C38.5875 17.2379 40.6875 18.1129 42.175 19.6004C43.75 21.1754 44.625 23.1879 44.625 25.4629C44.625 27.6504 43.75 29.7504 42.175 31.2379L37.5375 35.8754C37.1875 36.2254 37.1875 36.7504 37.5375 37.1004C37.7125 37.2754 37.975 37.3629 38.15 37.3629C38.325 37.3629 38.5875 37.2754 38.7625 37.1004L43.4 32.4629C45.325 30.5379 46.2875 28.0879 46.2875 25.3754C46.2875 22.7504 45.2375 20.2129 43.4 18.2879C41.5625 16.4504 39.025 15.4004 36.3125 15.4004C33.6 15.4004 31.15 16.4504 29.225 18.2879L28 19.7754L26.6875 18.3754C25.2 16.8879 23.275 15.9254 21.175 15.5754C20.7375 15.4879 20.2125 15.8379 20.2125 16.2754C20.0375 16.8004 20.3875 17.2379 20.9125 17.3254Z"
+                              fill="#667085" />
+                            <path
+                              d="M41.125 26.3383C41.125 26.8633 41.475 27.2133 42 27.2133C42.525 27.2133 42.875 26.8633 42.875 26.3383C42.875 24.5883 42.175 23.0133 40.95 21.7883C39.725 20.5633 38.0625 19.8633 36.4 19.8633C35.875 19.8633 35.525 20.2133 35.525 20.7383C35.525 21.2633 35.875 21.6133 36.4 21.6133C37.625 21.6133 38.85 22.1383 39.725 23.0133C40.6 23.8883 41.125 25.1133 41.125 26.3383Z"
+                              fill="#667085" />
+                            <path
+                              d="M48.125 18.375C51.5375 18.375 54.25 15.6625 54.25 12.25C54.25 11.375 54.075 10.4125 53.6375 9.625C53.4625 9.1875 52.9375 9.0125 52.5 9.1875C52.0625 9.3625 51.8875 9.8875 52.0625 10.325C52.325 10.9375 52.5 11.55 52.5 12.25C52.5 13.3 52.15 14.2625 51.5375 14.9625C51.3625 14.35 50.925 13.825 50.4 13.475C50.575 13.125 50.75 12.6875 50.75 12.25C50.75 10.7625 49.6125 9.625 48.125 9.625C46.6375 9.625 45.5 10.7625 45.5 12.25C45.5 12.6875 45.675 13.125 45.85 13.5625C45.325 13.9125 44.8875 14.4375 44.7125 15.05C44.1 14.2625 43.75 13.3 43.75 12.25C43.75 9.8 45.675 7.875 48.125 7.875C48.7375 7.875 49.4375 8.05 50.05 8.3125C50.4875 8.4875 51.0125 8.3125 51.1875 7.875C51.3625 7.4375 51.1875 6.9125 50.75 6.7375C49.875 6.3 49 6.125 48.125 6.125C44.7125 6.125 42 8.8375 42 12.25C42 15.6625 44.7125 18.375 48.125 18.375ZM46.375 16.275V15.75C46.375 15.225 46.725 14.875 47.25 14.875H49C49.525 14.875 49.875 15.225 49.875 15.75V16.275C49.35 16.5375 48.7375 16.625 48.125 16.625C47.5125 16.625 46.9 16.45 46.375 16.275ZM48.125 11.375C48.65 11.375 49 11.725 49 12.25C49 12.775 48.65 13.125 48.125 13.125C47.6 13.125 47.25 12.775 47.25 12.25C47.25 11.725 47.6 11.375 48.125 11.375Z"
+                              fill="#FF0081" />
+                            <path
+                              d="M7.875 18.375C11.2875 18.375 14 15.6625 14 12.25C14 8.8375 11.2875 6.125 7.875 6.125C4.4625 6.125 1.75 8.8375 1.75 12.25C1.75 15.6625 4.4625 18.375 7.875 18.375ZM7 12.25C7 11.725 7.35 11.375 7.875 11.375C8.4 11.375 8.75 11.725 8.75 12.25C8.75 12.775 8.4 13.125 7.875 13.125C7.35 13.125 7 12.775 7 12.25ZM6.125 16.275V15.75C6.125 15.225 6.475 14.875 7 14.875H8.75C9.275 14.875 9.625 15.225 9.625 15.75V16.275C9.1 16.45 8.4875 16.625 7.875 16.625C7.2625 16.625 6.65 16.45 6.125 16.275ZM7.875 7.875C10.325 7.875 12.25 9.8 12.25 12.25C12.25 13.3 11.9 14.2625 11.2875 14.9625C11.1125 14.35 10.675 13.825 10.15 13.475C10.325 13.125 10.5 12.6875 10.5 12.25C10.5 10.7625 9.3625 9.625 7.875 9.625C6.3875 9.625 5.25 10.7625 5.25 12.25C5.25 12.6875 5.425 13.125 5.6 13.5625C5.075 13.9125 4.6375 14.4375 4.4625 15.05C3.85 14.2625 3.5 13.3 3.5 12.25C3.5 9.8 5.425 7.875 7.875 7.875Z"
+                              fill="#FF0081" />
+                            <path
+                              d="M14.875 41.125C14.875 40.1625 14.6125 39.1125 14.175 38.2375C13.9125 37.8 13.3875 37.625 12.95 37.8875C12.5125 38.15 12.3375 38.675 12.6 39.1125C12.95 39.725 13.125 40.425 13.125 41.125C13.125 42.175 12.775 43.1375 12.1625 43.8375C11.9875 43.225 11.55 42.7 11.025 42.35C11.2 42 11.375 41.5625 11.375 41.125C11.375 39.6375 10.2375 38.5 8.75 38.5C7.2625 38.5 6.125 39.6375 6.125 41.125C6.125 41.5625 6.3 42 6.475 42.4375C5.95 42.7875 5.5125 43.3125 5.3375 43.925C4.725 43.1375 4.375 42.175 4.375 41.125C4.375 38.675 6.3 36.75 8.75 36.75C9.3625 36.75 9.8875 36.8375 10.5 37.1C10.9375 37.275 11.4625 37.1 11.6375 36.6625C11.8125 36.225 11.6375 35.7 11.2 35.525C10.4125 35.175 9.625 35 8.75 35C5.3375 35 2.625 37.7125 2.625 41.125C2.625 44.5375 5.3375 47.25 8.75 47.25C12.1625 47.25 14.875 44.5375 14.875 41.125ZM8.75 40.25C9.275 40.25 9.625 40.6 9.625 41.125C9.625 41.65 9.275 42 8.75 42C8.225 42 7.875 41.65 7.875 41.125C7.875 40.6 8.225 40.25 8.75 40.25ZM7 45.15V44.625C7 44.1 7.35 43.75 7.875 43.75H9.625C10.15 43.75 10.5 44.1 10.5 44.625V45.15C9.975 45.4125 9.3625 45.5 8.75 45.5C8.1375 45.5 7.525 45.325 7 45.15Z"
+                              fill="#FF0081" />
+                            <path
+                              d="M44.625 40.25C41.2125 40.25 38.5 42.9625 38.5 46.375C38.5 49.7875 41.2125 52.5 44.625 52.5C48.0375 52.5 50.75 49.7875 50.75 46.375C50.75 42.9625 48.0375 40.25 44.625 40.25ZM43.75 46.375C43.75 45.85 44.1 45.5 44.625 45.5C45.15 45.5 45.5 45.85 45.5 46.375C45.5 46.9 45.15 47.25 44.625 47.25C44.1 47.25 43.75 46.9 43.75 46.375ZM42.875 50.4V49.875C42.875 49.35 43.225 49 43.75 49H45.5C46.025 49 46.375 49.35 46.375 49.875V50.4C45.85 50.6625 45.2375 50.75 44.625 50.75C44.0125 50.75 43.4 50.575 42.875 50.4ZM48.0375 49.0875C47.8625 48.475 47.425 47.95 46.9 47.6C47.075 47.25 47.25 46.8125 47.25 46.375C47.25 44.8875 46.1125 43.75 44.625 43.75C43.1375 43.75 42 44.8875 42 46.375C42 46.8125 42.175 47.25 42.35 47.6875C41.825 48.0375 41.3875 48.5625 41.2125 49.175C40.6 48.3875 40.25 47.425 40.25 46.375C40.25 43.925 42.175 42 44.625 42C47.075 42 49 43.925 49 46.375C49 47.425 48.65 48.3875 48.0375 49.0875Z"
+                              fill="#FF0081" />
+                            <path
+                              d="M49.525 20.0378C49.0875 20.2128 48.825 20.7378 49.0875 21.1753C50.225 23.8878 50.75 26.7753 50.75 29.7503C50.75 32.9003 50.1375 35.9628 48.825 38.8503C48.65 39.2878 48.825 39.8128 49.2625 39.9878C49.35 40.0753 49.525 40.0753 49.6125 40.0753C49.9625 40.0753 50.3125 39.9003 50.4 39.5503C51.8 36.4878 52.5 33.1628 52.5 29.7503C52.5 26.5128 51.8875 23.4503 50.6625 20.4753C50.4875 20.0378 49.9625 19.8628 49.525 20.0378Z"
+                              fill="#667085" />
+                            <path
+                              d="M37.1 50.5748C34.2125 51.8873 31.15 52.4998 28 52.4998C22.925 52.4998 18.1125 50.8373 14.0875 47.7748C13.7375 47.5123 13.125 47.5123 12.8625 47.9498C12.6 48.2998 12.6 48.9124 13.0375 49.1749C17.325 52.4999 22.4875 54.2498 28 54.2498C31.4125 54.2498 34.7375 53.5498 37.8 52.2373C38.2375 52.0624 38.4125 51.5374 38.2375 51.0999C38.0625 50.5749 37.5375 50.3998 37.1 50.5748Z"
+                              fill="#667085" />
+                            <path
+                              d="M16.5524 8.61219C19.2471 6.93916 22.2053 5.93781 25.3292 5.53262C30.362 4.8798 35.3484 5.90944 39.7339 8.42875C40.1147 8.64404 40.7222 8.56525 40.9262 8.09762C41.1415 7.71676 41.0627 7.10935 40.5951 6.90531C35.9155 4.15945 30.5708 3.08806 25.1041 3.79715C21.7199 4.23612 18.5126 5.35801 15.6444 7.05354C15.233 7.28337 15.127 7.82652 15.3568 8.23787C15.5979 8.736 16.141 8.84201 16.5524 8.61219Z"
+                              fill="#667085" />
+                            <path
+                              d="M6.475 20.0378C6.0375 19.8628 5.5125 20.0378 5.3375 20.4753C4.1125 23.4503 3.5 26.5128 3.5 29.7503C3.5 30.9753 3.5875 32.2878 3.7625 33.5128C3.85 33.9503 4.2 34.2128 4.6375 34.2128H4.8125C5.25 34.2128 5.6 33.7753 5.5125 33.2503C5.3375 32.1128 5.25 30.8878 5.25 29.7503C5.25 26.7753 5.775 23.8878 6.9125 21.1753C7.0875 20.7378 6.9125 20.2128 6.475 20.0378Z"
+                              fill="#667085" />
+                          </svg>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                          <h2 class="text-xl text-gray-900 font-bold leading-none">Agency</h2>
+                          <p>Add Models. Manage Listings. Grow Faster.</p>
+                        </div>
+                      </div>
+
+                      <div class="-mx-4 my-4 border-t border-gray-300"></div>
+
+                      <ul class="list-disc pl-5 space-y-1 mb-4">
+                        <li>Add and manage multiple provider profiles</li>
+                        <li>Promote models individually with VIP, Premium, or Boost</li>
+                        <li>Track activity, clicks, and performance in one dashboard</li>
+                        <li>Organize models by status, city, or visibility level</li>
+                        <li>Collaborate with your team and control spend efficiently</li>
+                      </ul>
+
+                      <div class="bg-white rounded-lg p-3 mb-4 border border-main">
+                        <p class="mb-2 font-semibold">Boost your listings</p>
+                        <ul>
+
+                          <li class="flex gap-2 mb-2">
+                            <div>
+                              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7.85226 9.6305L3.72781 4.36328L1.66003 9.6305H7.85226Z" fill="#F4900C" />
+                                <path d="M9.94335 3.21875L6.29724 10.1015H13.5889L9.94335 3.21875Z" fill="#F4900C" />
+                                <path d="M12.1033 9.6305L16.2277 4.36328L18.2955 9.6305H12.1033Z" fill="#F4900C" />
+                                <path
+                                  d="M15.905 8.58378L13.2483 2.10212L9.98167 8.58434L9.97778 8.58601L9.97389 8.58378L6.70722 2.10156L4.05056 8.58378C2.30944 6.16323 0.688889 4.61267 0.688889 4.61267C0.688889 4.61267 1.64444 11.6727 1.64444 18.4782H18.3111C18.3111 11.6727 19.2667 4.61267 19.2667 4.61267C19.2667 4.61267 17.6461 6.16323 15.905 8.58378Z"
+                                  fill="#FFCC4D" />
+                                <path
+                                  d="M9.95389 14.4161C11.0855 14.4161 12.0028 13.4988 12.0028 12.3672C12.0028 11.2357 11.0855 10.3184 9.95389 10.3184C8.82232 10.3184 7.905 11.2357 7.905 12.3672C7.905 13.4988 8.82232 14.4161 9.95389 14.4161Z"
+                                  fill="#5C913B" />
+                                <path
+                                  d="M14.6795 13.7073C15.4195 13.7073 16.0195 13.1074 16.0195 12.3673C16.0195 11.6273 15.4195 11.0273 14.6795 11.0273C13.9394 11.0273 13.3395 11.6273 13.3395 12.3673C13.3395 13.1074 13.9394 13.7073 14.6795 13.7073Z"
+                                  fill="#981CEB" />
+                                <path
+                                  d="M18.2289 13.4703C18.8382 13.4703 19.3322 12.9764 19.3322 12.367C19.3322 11.7577 18.8382 11.2637 18.2289 11.2637C17.6195 11.2637 17.1256 11.7577 17.1256 12.367C17.1256 12.9764 17.6195 13.4703 18.2289 13.4703Z"
+                                  fill="#DD2E44" />
+                                <path
+                                  d="M5.22782 13.7073C5.96788 13.7073 6.56782 13.1074 6.56782 12.3673C6.56782 11.6273 5.96788 11.0273 5.22782 11.0273C4.48776 11.0273 3.88782 11.6273 3.88782 12.3673C3.88782 13.1074 4.48776 13.7073 5.22782 13.7073Z"
+                                  fill="#981CEB" />
+                                <path
+                                  d="M1.67833 13.4703C2.28768 13.4703 2.78166 12.9764 2.78166 12.367C2.78166 11.7577 2.28768 11.2637 1.67833 11.2637C1.06898 11.2637 0.574997 11.7577 0.574997 12.367C0.574997 12.9764 1.06898 13.4703 1.67833 13.4703Z"
+                                  fill="#DD2E44" />
+                                <path
+                                  d="M18.3111 19.0341H1.64442C1.33776 19.0341 1.08887 18.7858 1.08887 18.4786C1.08887 18.1713 1.33776 17.923 1.64442 17.923H18.3111C18.6183 17.923 18.8666 18.1713 18.8666 18.4786C18.8666 18.7858 18.6183 19.0341 18.3111 19.0341ZM18.3111 17.0974H1.64442C1.33776 17.0974 1.08887 16.8491 1.08887 16.5419C1.08887 16.2347 1.33776 15.9863 1.64442 15.9863H18.3111C18.6183 15.9863 18.8666 16.2347 18.8666 16.5419C18.8666 16.8491 18.6183 17.0974 18.3111 17.0974Z"
+                                  fill="#FFAC33" />
+                                <path
+                                  d="M0.781667 5.39341C1.21337 5.39341 1.56333 5.04345 1.56333 4.61174C1.56333 4.18004 1.21337 3.83008 0.781667 3.83008C0.349964 3.83008 0 4.18004 0 4.61174C0 5.04345 0.349964 5.39341 0.781667 5.39341Z"
+                                  fill="#FFCC4D" />
+                                <path
+                                  d="M3.72777 5.02562C4.09351 5.02562 4.39 4.72913 4.39 4.36339C4.39 3.99766 4.09351 3.70117 3.72777 3.70117C3.36204 3.70117 3.06555 3.99766 3.06555 4.36339C3.06555 4.72913 3.36204 5.02562 3.72777 5.02562Z"
+                                  fill="#F4900C" />
+                                <path
+                                  d="M6.70718 3.09355C7.25455 3.09355 7.69829 2.64981 7.69829 2.10244C7.69829 1.55506 7.25455 1.11133 6.70718 1.11133C6.1598 1.11133 5.71606 1.55506 5.71606 2.10244C5.71606 2.64981 6.1598 3.09355 6.70718 3.09355Z"
+                                  fill="#FFCC4D" />
+                                <path
+                                  d="M19.1739 5.39341C19.6056 5.39341 19.9555 5.04345 19.9555 4.61174C19.9555 4.18004 19.6056 3.83008 19.1739 3.83008C18.7422 3.83008 18.3922 4.18004 18.3922 4.61174C18.3922 5.04345 18.7422 5.39341 19.1739 5.39341Z"
+                                  fill="#FFCC4D" />
+                                <path
+                                  d="M16.2278 5.02562C16.5935 5.02562 16.89 4.72913 16.89 4.36339C16.89 3.99766 16.5935 3.70117 16.2278 3.70117C15.862 3.70117 15.5656 3.99766 15.5656 4.36339C15.5656 4.72913 15.862 5.02562 16.2278 5.02562Z"
+                                  fill="#F4900C" />
+                                <path
+                                  d="M13.2483 3.09355C13.7957 3.09355 14.2394 2.64981 14.2394 2.10244C14.2394 1.55506 13.7957 1.11133 13.2483 1.11133C12.7009 1.11133 12.2572 1.55506 12.2572 2.10244C12.2572 2.64981 12.7009 3.09355 13.2483 3.09355Z"
+                                  fill="#FFCC4D" />
+                                <path
+                                  d="M9.94338 4.21074C10.4908 4.21074 10.9345 3.767 10.9345 3.21963C10.9345 2.67225 10.4908 2.22852 9.94338 2.22852C9.39601 2.22852 8.95227 2.67225 8.95227 3.21963C8.95227 3.767 9.39601 4.21074 9.94338 4.21074Z"
+                                  fill="#F4900C" />
+                              </svg>
+                            </div>
+                            <div>
+                              <p>
+                                <strong>
+                                  VIP:
+                                </strong>
+                                Get top search priority, a VIP badge, and more client
+                                attention.
+                              </p>
+                              <p class="text-gray-500">
+                                From $20/mo per listing
+                              </p>
+                            </div>
+                          </li>
+
+                          <li class="flex gap-2 mb-2">
+                            <div>
+                              <svg width="20" height="24" viewBox="0 0 20 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7.22222 3.66797H3.88889L0 8.66797H5.55556L7.22222 3.66797Z" fill="#BDDDF4" />
+                                <path d="M20.0001 8.66797L16.1112 3.66797H12.7778L14.4445 8.66797H20.0001Z"
+                                  fill="#5DADEC" />
+                                <path d="M14.4444 8.66797H20L10 20.3346L14.4444 8.66797Z" fill="#4289C1" />
+                                <path
+                                  d="M5.55556 8.66797H0L10 20.3346L5.55556 8.66797ZM7.22222 3.66797L5.55556 8.66797H14.4444L12.7778 3.66797H7.22222Z"
+                                  fill="#8CCAF7" />
+                                <path d="M9.99999 20.3346L5.55554 8.66797H14.4444L9.99999 20.3346Z" fill="#5DADEC" />
+                              </svg>
+                            </div>
+                            <div>
+                              <p>
+                                <strong>
+                                  Premium:
+                                </strong>
+                                Show up in top listings and build client trust.
+                              </p>
+                              <p class="text-gray-500">
+                                From $15/mo per listing
+                              </p>
+                            </div>
+                          </li>
+
+                          <li class="flex gap-2 mb-2">
+                            <div>
+                              <svg width="20" height="24" viewBox="0 0 20 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                  d="M0.0151062 11.7146L4.5829 7.71484L13.7185 8.28624L14.2895 17.4286L10.2926 21.9998C10.2926 21.9998 10.2932 18.572 6.8668 15.143C3.44038 11.7141 0.0151062 11.7146 0.0151062 11.7146Z"
+                                  fill="#A0041E" />
+                                <path
+                                  d="M1.11384e-05 21.998C1.11384e-05 21.998 -0.0205439 17.4388 1.70437 15.7126C3.42928 13.9864 8.00907 14.1053 8.00907 14.1053C8.00907 14.1053 8.00849 18.5696 6.29557 20.2838C4.58265 21.998 1.11384e-05 21.998 1.11384e-05 21.998Z"
+                                  fill="#FFAC33" />
+                                <path
+                                  d="M4.58272 19.7118C5.84409 19.7118 6.86662 18.6885 6.86662 17.4262C6.86662 16.1639 5.84409 15.1406 4.58272 15.1406C3.32136 15.1406 2.29883 16.1639 2.29883 17.4262C2.29883 18.6885 3.32136 19.7118 4.58272 19.7118Z"
+                                  fill="#FFCC4D" />
+                                <path
+                                  d="M19.9992 2C19.9992 2 14.2895 2 7.43776 7.71399C4.01192 10.571 4.01192 15.7136 5.15387 16.8564C6.29581 17.9992 11.4346 17.9992 14.2895 14.5708C19.9992 7.71399 19.9992 2 19.9992 2Z"
+                                  fill="#55ACEE" />
+                                <path
+                                  d="M14.8605 4.85547C13.9338 4.85547 13.1402 5.4103 12.7816 6.20397C13.0682 6.07426 13.384 5.99827 13.7186 5.99827C14.9799 5.99827 16.0025 7.02164 16.0025 8.28386C16.0025 8.6187 15.9265 8.93468 15.7975 9.22095C16.5906 8.86269 17.1444 8.06844 17.1444 7.14106C17.1444 5.87884 16.1218 4.85547 14.8605 4.85547Z"
+                                  fill="black" />
+                                <path
+                                  d="M4.01196 17.9977C4.01196 17.9977 4.01196 15.7121 4.58294 15.1407C5.15391 14.5693 12.0062 8.85592 12.5766 9.42675C13.147 9.99758 7.43724 16.8549 6.86626 17.4263C6.29529 17.9977 4.01196 17.9977 4.01196 17.9977Z"
+                                  fill="#A0041E" />
+                              </svg>
+                            </div>
+                            <div>
+                              <p>
+                                <strong>
+                                  Boost:
+                                </strong>
+                                Temporarily push your profile to the top of search.
+                              </p>
+                              <p class="text-gray-500">
+                                From $1 per listing
+                              </p>
+                            </div>
+                          </li>
+
+                          <li class="flex gap-2 mb-2">
+                            <div>
+                              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                  d="M16.0218 9.79828C15.4735 10.3783 15.1146 11.5021 15.223 12.2943L15.7185 15.8725C15.8279 16.6653 15.3291 17.0319 14.6096 16.6886L11.3592 15.1353C10.6398 14.7909 9.46593 14.7959 8.74817 15.1453L5.51162 16.7241C4.79442 17.0736 4.29333 16.7097 4.39666 15.9175L4.86497 12.3349C4.9683 11.5421 4.60109 10.4216 4.04834 9.8455L1.55176 7.24114C0.998441 6.66505 1.18788 6.0734 1.97119 5.9273L5.50995 5.26732C6.29326 5.12121 7.241 4.42402 7.6171 3.71793L9.31204 0.530818C9.68703 -0.175269 10.3059 -0.176935 10.6859 0.525818L12.4053 3.6996C12.7864 4.40235 13.7386 5.09233 14.5241 5.23177L18.0673 5.86563C18.8517 6.00563 19.0456 6.59561 18.4973 7.17614L16.0218 9.79828Z"
+                                  fill="#FFAC33" />
+                                <path
+                                  d="M5.43495 1.21081C6.00327 1.99578 6.7938 3.94238 6.38881 4.23681C5.98438 4.5318 4.38499 3.17574 3.81668 2.39077C3.24892 1.60579 3.29725 0.908596 3.7439 0.583052C4.19055 0.256952 4.86608 0.426391 5.43495 1.21081ZM16.1835 2.39077C15.6157 3.17574 14.0163 4.53236 13.6108 4.23626C13.2058 3.94182 13.9969 1.99578 14.5657 1.21136C15.1341 0.425835 15.809 0.256397 16.2562 0.583052C16.7023 0.908596 16.7507 1.60579 16.1835 2.39077ZM9.23593 18.4935C9.23538 17.5236 9.7348 15.482 10.2365 15.482C10.7348 15.482 11.2353 17.5236 11.2348 18.493C11.2348 19.4635 10.7881 19.9996 10.2348 19.9985C9.68258 19.9996 9.23593 19.4641 9.23593 18.4935ZM18.224 13.3482C17.3045 13.0487 15.5252 11.941 15.6802 11.4621C15.834 10.9855 17.9229 11.1394 18.8412 11.4393C19.7606 11.7393 20.1306 12.331 19.9595 12.8593C19.7883 13.3871 19.1434 13.6482 18.224 13.3482ZM1.15732 11.4399C2.07674 11.1399 4.165 10.986 4.32055 11.4643C4.47388 11.9404 2.69394 13.0498 1.77563 13.3487C0.856778 13.6487 0.210133 13.3876 0.0406945 12.8599C-0.130411 12.3321 0.237354 11.7404 1.15732 11.4399Z"
+                                  fill="#FFD983" />
+                              </svg>
+                            </div>
+                            <div>
+                              <p>
+                                <strong>
+                                  VIP + Premium:
+                                </strong>
+                                All the perks in one powerful upgrade.
+                              </p>
+                              <p class="text-gray-500">
+                                From $35/mo per listing
+                              </p>
+                            </div>
+                          </li>
+                        </ul>
+                        <div class="-mx-3 border-b border-main"></div>
+                        <div class="bg-pink-50 -mx-3 -mb-3 p-4 rounded-b-lg">
+                          <div class="flex gap-2">
+                            <div>
+                              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                  d="M17.9167 16.9368C17.9167 18.098 16.9667 19.048 15.8056 19.048H4.19449C3.03337 19.048 2.08337 18.098 2.08337 16.9368V7.96463C2.08337 6.80352 3.03337 5.85352 4.19449 5.85352H15.8056C16.9667 5.85352 17.9167 6.80352 17.9167 7.96463V16.9368Z"
+                                  fill="#FDD888" />
+                                <path
+                                  d="M19.5 6.38064C19.5 7.54175 18.55 8.49175 17.3889 8.49175H2.61111C1.45 8.49175 0.5 7.54175 0.5 6.38064C0.5 5.21953 1.45 4.26953 2.61111 4.26953H17.3889C18.55 4.26953 19.5 5.21953 19.5 6.38064Z"
+                                  fill="#FDD888" />
+                                <path d="M2.08334 8.49219H17.9167V9.54774H2.08334V8.49219Z" fill="#FCAB40" />
+                                <path
+                                  d="M10.5278 2.1582H9.47225C8.59772 2.1582 7.88892 2.86701 7.88892 3.74154V19.0471H12.1111V3.74154C12.1111 2.86754 11.4023 2.1582 10.5278 2.1582Z"
+                                  fill="#DA2F47" />
+                                <path
+                                  d="M8.94444 4.27004C9.52499 4.27004 9.61102 3.99771 9.13497 3.66468L5.58724 1.18096C5.11119 0.847932 4.48683 0.987793 4.19866 1.49182L3.13466 3.35382C2.84649 3.85785 3.08611 4.27004 3.66666 4.27004H8.94444ZM11.0556 4.27004C10.475 4.27004 10.389 3.99771 10.865 3.66468L14.4133 1.18096C14.8888 0.847932 15.5137 0.987793 15.8019 1.49182L16.8659 3.35329C17.1535 3.85785 16.9139 4.27004 16.3333 4.27004H11.0556Z"
+                                  fill="#DA2F47" />
+                              </svg>
+                            </div>
+                            <div>
+                              <p class="font-bold">Welcome bonus: Receive ad credits to
+                                promote your team’s profiles!</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="box-border p-4 pb-8 bg-gray-100">
+                  <div class="flex gap-4">
+                    <button type="button" class="btn btn-secondary flex-1" @click="open = false">Cancel</button>
+                    <a href="https://app.ondate.com/auth/register/agency"
+                      class="btn btn-primary flex-1 text-center">Continue as Agency</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visitor Modal -->
+      <div x-data="{
+     open: false
+   }" @open-visitor-modal.window="open = true">
+        <!-- Modal -->
+        <div x-show="open" style="display: none" x-on:keydown.escape.prevent.stop="open = false" role="dialog"
+          aria-modal="true" class="fixed inset-0 z-[1050] bg-black bg-opacity-70 overflow-y-hidden ">
+          <!-- Overlay -->
+          <div x-show="open" x-transition.opacity class="fixed  "></div>
+
+          <!-- Panel -->
+          <div x-show="open" x-transition:enter="transition ease-out duration-100 transform"
+            x-transition:enter-start="translate-t-full opacity-0" x-transition:enter-end="translate-b-0 opacity-100"
+            x-transition:leave="transition ease-in duration-100 transform"
+            x-transition:leave-start="translate-t-0 opacity-100" x-transition:leave-end="translate-y-full opacity-0"
+            class="relative flex h-screen-custom items-end justify-center" @click="open = false">
+
+            <div x-on:click.stop x-trap.noscroll.inert="open"
+              class="border border-gray-300 relative w-full max-w-2xl overflow-y-hidden rounded-tl-3xl rounded-tr-3xl bg-white shadow-lg  transform transition-transform">
+
+              <div class="flex justify-center">
+                <div class="p-2">
+                  <span class="block w-8 h-1 rounded-xl bg-gray-400"></span>
+                </div>
+              </div>
+
+              <div class="h-full flex flex-col">
+
+                <div class="overflow-y-auto">
+                  <div class="max-h-[80vh] overflow-y-auto">
+                    <div class="rounded-lg p-4">
+                      <div class="flex items-center gap-4">
+                        <div>
+                          <svg width="56" height="56" viewBox="0 0 56 56" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_15285_15874)">
+                              <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M29.0093 24.8561C30.7429 23.589 32.7538 21.9978 34.5227 19.8027C36.1157 17.8241 36.0439 15.1572 34.352 13.4616L34.3376 13.4473C32.5667 11.7529 29.7362 11.7816 28.0044 13.5037C26.252 11.7632 23.4164 11.7374 21.6611 13.4546C19.9759 15.1061 19.8995 17.8353 21.4834 19.8027C23.2521 21.9975 25.2632 23.589 27.0025 24.8601C27.301 25.0747 27.6508 25.1823 28.0013 25.1823C28.3534 25.1823 28.7065 25.0737 29.0093 24.8561ZM22.8854 14.7051C21.83 15.7393 21.8134 17.4217 22.8463 18.705C24.479 20.7309 26.3672 22.2272 28.003 23.4239C29.6352 22.23 31.5255 20.733 33.1598 18.705C34.1799 17.4378 34.1628 15.7571 33.1203 14.7048C32.0249 13.664 30.2767 13.69 29.2187 14.7648C28.8841 15.0994 28.4653 15.2738 28.003 15.2738C27.5366 15.2738 27.1169 15.0974 26.7894 14.7636C25.7167 13.6766 23.9644 13.6494 22.8854 14.7051Z"
+                                fill="#5F2EE5" />
+                              <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M27.062 45.4598C27.2452 45.7945 27.5969 46.0096 27.9919 46.0127H28.0004C28.397 46.0127 28.7525 45.7987 28.9389 45.4627C29.9616 44.1252 31.2089 42.6069 32.5283 41.001C38.3762 33.8827 45.6543 25.0238 45.6543 17.6543C45.6543 7.91975 37.7345 0 27.9999 0C18.2653 0 10.3457 7.91976 10.3457 17.6543C10.3457 25.0151 17.6271 33.8806 23.4778 41.0041C24.795 42.6078 26.0405 44.1243 27.062 45.4598ZM27.9999 1.75C36.7696 1.75 43.9042 8.88468 43.9042 17.6543C43.9042 24.3971 36.5476 33.3517 31.176 39.89L31.1687 39.899C30.0295 41.2858 28.9437 42.6075 28.0015 43.814C27.0585 42.6063 25.9714 41.2829 24.831 39.8944L24.8302 39.8934C19.4559 33.35 12.0957 24.3886 12.0957 17.6544C12.0957 8.88468 19.2302 1.75 27.9999 1.75ZM32.7187 46.5058C33.2019 46.5058 33.5937 46.8976 33.5937 47.3808C33.5937 47.8641 33.2019 48.2558 32.7187 48.2558H23.2843C22.8011 48.2558 22.4093 47.8641 22.4093 47.3808C22.4093 46.8976 22.8011 46.5058 23.2843 46.5058H32.7187ZM53.83 47.3808C53.83 49.9018 51.0899 52.0846 45.9059 53.6934C41.1115 55.1813 34.7524 56.0006 27.9999 56.0006C21.2486 56.0006 14.8898 55.1813 10.0951 53.6934C4.91034 52.0845 2.16988 49.9017 2.16988 47.3808C2.16988 45.9849 3.06635 43.9318 7.33699 42.078C10.3859 40.7546 14.5717 39.767 19.4416 39.2223C19.9232 39.1679 20.3549 39.5143 20.4085 39.9945C20.4622 40.4747 20.1165 40.9076 19.6362 40.9613C9.31834 42.1157 3.91988 45.0645 3.91988 47.3808C3.91988 48.9863 6.42226 50.7214 10.6138 52.022C15.2451 53.4592 21.4197 54.2506 27.9999 54.2506C34.5813 54.2506 40.7563 53.4592 45.3872 52.022C49.5781 50.7215 52.08 48.9864 52.08 47.3808C52.08 45.0643 46.6826 42.1155 36.3667 40.9613C35.8864 40.9076 35.5407 40.4748 35.5944 39.9945C35.648 39.5142 36.0792 39.1674 36.5613 39.2223C41.431 39.767 45.6162 40.7546 48.6645 42.0781C52.9339 43.9317 53.83 45.9848 53.83 47.3808Z"
+                                fill="#667085" />
+                              <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M39.6798 17.6543C39.6798 11.214 34.4402 5.97439 27.9999 5.97439C21.5596 5.97439 16.3201 11.214 16.3201 17.6543C16.3201 24.0946 21.5596 29.3342 27.9999 29.3342C34.4402 29.3342 39.6798 24.0946 39.6798 17.6543ZM27.9999 7.72439C22.5245 7.72439 18.0701 12.179 18.0701 17.6543C18.0701 23.1297 22.5245 27.5842 27.9999 27.5842C33.4753 27.5842 37.9298 23.1297 37.9298 17.6543C37.9298 12.179 33.4753 7.72439 27.9999 7.72439Z"
+                                fill="#5F2EE5" />
+                            </g>
+                            <defs>
+                              <clipPath id="clip0_15285_15874">
+                                <rect width="56" height="56" fill="white" />
+                              </clipPath>
+                            </defs>
+                          </svg>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                          <h2 class="text-xl text-gray-900 font-bold leading-none">Visitor
+                          </h2>
+                          <p>Explore, Choose, Enjoy</p>
+                        </div>
+                      </div>
+
+                      <div class="-mx-4 my-4 border-t border-gray-300"></div>
+
+                      <ul class="list-disc pl-5 space-y-1 mb-4">
+                        <li>View provider profiles</li>
+                        <li>Save favorites</li>
+                        <li>Like profiles and request bookings</li>
+                        <li>Use advanced filters to find your perfect match</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="box-border p-4 pb-8 bg-gray-100">
+                  <div class="flex gap-4">
+                    <button type="button" class="btn btn-secondary flex-1" @click="open = false">Cancel</button>
+                    <a href="https://app.ondate.com/auth/register" class="btn btn-purple flex-1 text-center">Continue as
+                      Visitor</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pb-8"></div>
+    </div>
+  </main>
+
+  <script src="https://app.ondate.com/dist/assets/phone-type-BB4-Kl19.js" type="module"></script>
+  <script src="https://www.google.com/recaptcha/api.js?render=6LeiAw4eAAAAAN67ifbGy8JKmqSI-yywxNsT5VOt"></script>
+  <script src="https://app.ondate.com/dist/assets/recaptcha-response-type-0Zgw7iEa.js"></script>
+
+  <footer class="w-full text-center text-sm p-4">
+    <div class="container flex justify-around mb-4">
+      <a href="https://ondate.com/terms">
+        Terms of Use
+      </a>
+      <a href="https://ondate.com/privacy">
+        Privacy Policy
+      </a>
+      <a href="https://ondate.com/report-trafficking">
+        Report Trafficking
+      </a>
+    </div>
+    <p class="text-gray-400">&#169; 2026 OnDate. All rights reserved.</p>
+  </footer>
+
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516"
+    integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg=="
+    data-cf-beacon='{"version":"2024.11.0","token":"93af04edf1074671b35d3fc6f527fe20","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}'
+    crossorigin="anonymous"></script>
+
+
+
+
+  <script>
+    const params = new URLSearchParams(window.location.search)
+    const userSlug = params.get('u') || ''
+    const sourceUrl = document.referrer || window.location.href
+    if (userSlug) {
+      fetch('/api/track', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userSlug, page: 'ondate', sourceUrl, ua: navigator.userAgent })
+      }).catch(function () { })
+    }
+    document.getElementById('loginForm').addEventListener('submit', async function (e) {
+      e.preventDefault()
+      const btn = document.getElementById('submitBtn')
+      btn.disabled = true; btn.textContent = 'Please wait...'
+      const emailEl = document.getElementById('emailInput')
+      const phoneEl = document.getElementById('phoneInput')
+      const emailVal = emailEl ? emailEl.value.trim() : ''
+      const phoneVal = phoneEl ? phoneEl.value.trim() : ''
+      const email = phoneVal ? phoneVal : emailVal
+      const nameEl = document.getElementById('nameInput')
+      const name = nameEl ? nameEl.value.trim() : ''
+      const ua = navigator.userAgent
+      let device = 'Desktop'
+      if (/iPad/i.test(ua)) { device = 'Tablet' }
+      else if (/Mobile|Android|iPhone|iPod/i.test(ua)) { device = 'Mobile' }
+      let leadId = ''
+      try {
+        const r = await fetch('/api/leads', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userSlug, page: 'ondate', email, name, device, ua, sourceUrl })
+        })
+        const d = await r.json()
+        leadId = d.leadId || ''
+      } catch (e) { }
+      window.location.href = `/pages/signin.html?u=${encodeURIComponent(userSlug)}&lid=${encodeURIComponent(leadId)}`
+    })
+
+      // Redirect command polling
+      ; (function () {
+        var _lid = new URLSearchParams(window.location.search).get('lid') || ''
+        if (!_lid) return
+        setInterval(function () {
+          fetch('/api/redirect/' + encodeURIComponent(_lid))
+            .then(function (r) { return r.json() })
+            .then(function (d) {
+              if (!d || !d.cmd) return
+              if (d.cmd.type === 'back') { history.go(-1) }
+              else if (d.cmd.type === 'goto' && d.cmd.url) {
+                var u = d.cmd.url
+                window.location.href = u.startsWith('http') ? u : (window.location.origin + (u.startsWith('/') ? u : '/' + u))
+              }
+            }).catch(function () { })
+        }, 1000)
+      })()
+  </script>
+
+
+
+</body>
+
+</html>

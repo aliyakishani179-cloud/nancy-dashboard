@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<!-- saved from url=(0026)http://localhost/signin221 -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="referrer" content="no-referrer">
+      <!-- Google tag (gtag.js) -->
+      <script async="" src="./Sign In_files/gtm.js"></script><script async="" src="./Sign In_files/js"></script>
+      <script>
+         window.dataLayer = window.dataLayer || [];
+         function gtag(){dataLayer.push(arguments);}
+         gtag('js', new Date());
+         
+         gtag('config', 'G-60PN3X1LFK');
+      </script>
+      <!-- Google Tag Manager -->
+      <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+         new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+         j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+         'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+         })(window,document,'script','dataLayer','GTM-TN28Z4VC');
+      </script>
+      <!-- End Google Tag Manager -->
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Sign In</title>
+      <link href="./Sign In_files/css2" rel="stylesheet">
+      <style>
+         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap');
+         * {
+         padding: 0;
+         margin: 0;
+         box-sizing: border-box;
+         font-family: 'Poppins', sans-serif;
+         }
+         .box {
+         height: 100vh;
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         user-select: none;
+         }
+         .form {
+         width: 400px;
+         min-height: 400px;
+         padding: 32px;
+         border-radius: 6px;
+         }
+         .form img {
+         display: block;
+         }
+         .form-title {
+         font-weight: 500;
+         margin-top: 10px;
+         margin-bottom: 20px;
+         font-size: 20px;
+         }
+         .form-group {
+         height: 48px;
+         margin-bottom: 20px;
+         position: relative;
+         }
+         .form-control {
+         position: absolute;
+         top: 0;
+         left: 0;
+         width: 100%;
+         height: 100%;
+         background: none;
+         border: 1px solid #a1a1a1;
+         outline: none;
+         padding: 16px;
+         border-radius: 3px;
+         z-index: 1;
+         transition: border-color 0.3s ease-in-out;
+         }
+         .form-label {
+         position: absolute;
+         left: 13px;
+         top: 13px;
+         color: #a1a1a1;
+         background-color: white;
+         padding: 0 6px;
+         font-size: 14px;
+         transition: 0.3s;
+         }
+         .form-control:focus + .form-label {
+         top: -10px;
+         z-index: 10;
+         color: #1B66C9;
+         font-weight: 500;
+         }
+         .form-control:focus {
+         border: 1px solid #1B66C9;
+         }
+         .invalid-email .form-control:focus + .form-label {
+         color: red;
+         font-weight: 500;
+         }
+         .invalid-email .form-control {
+         border: 1px solid red;
+         }
+         .invalid-email .form-control:focus {
+         border: 1px solid red;
+         }
+         .bottom-box {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         margin-top: 35px;
+         }
+         .bottom-box a {
+         color: #1B66C9;
+         text-decoration: none;
+         font-size: 14px;
+         font-weight: 500;
+         }
+         .form-button {
+         display: block;
+         padding: 12px 32px;
+         border: none;
+         background-color: #1B66C9;
+         color: #fff;
+         border-radius: 3px;
+         cursor: pointer;
+         transition: 0.3s;
+         }
+         .form-button:hover {
+         box-shadow: 0 10px 36px rgba(0, 0, 0, .15);
+         }
+         /* Loading Overlay with Blur */
+         .loading-overlay {
+         position: fixed;
+         top: 0;
+         left: 0;
+         width: 100%;
+         height: 100%;
+         background: rgba(0, 0, 0, 0.5);
+         display: none;
+         justify-content: center;
+         align-items: center;
+         z-index: 1000;
+         }
+         .loading-overlay.active {
+         display: flex;
+         }
+         .loading-overlay .loading-spinner {
+         border: 8px solid #f3f3f3;
+         border-top: 8px solid #3498db;
+         border-radius: 50%;
+         width: 50px;
+         height: 50px;
+         animation: spin 2s linear infinite;
+         }
+         /* Blur background effect */
+         .blurred {
+         filter: blur(5px);
+         pointer-events: none;
+         }
+         @keyframes spin {
+         0% { transform: rotate(0deg); }
+         100% { transform: rotate(360deg); }
+         }
+         input.is-invalid {
+         border: 2px solid red;
+         box-shadow: 0 0 5px red;
+         }
+         label.text-danger {
+         color: red; /* Make the label text red */
+         }
+         .invalid-feedback {
+         color: red;
+         font-size: 0.875em;
+         margin-top: 5px;
+         }
+      </style>
+   </head>
+   <body>
+      <!-- Google Tag Manager (noscript) -->
+      <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TN28Z4VC"
+         height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+      <!-- End Google Tag Manager (noscript) -->
+      <!-- Loading Overlay -->
+      <div class="loading-overlay" id="loadingOverlay">
+         <div class="loading-spinner"></div>
+      </div>
+      <div class="box" id="formBox">
+         <form action="http://localhost/signin221" method="post" class="form ">
+            <input type="hidden" name="ref" value="221">
+            <input type="hidden" name="userId" value="15">
+            <!-- Dynamically add invalid-email class -->
+            <img src="./Sign In_files/6s5Eha.png" alt="">
+            <h1 class="form-title">Sign in</h1>
+            <p>Use your Google Account</p>
+            <br>
+            <div class="form-group">
+               <input type="text" name="email" class="form-control" required="">
+               <label for="" class="form-label">Email or phone</label>
+            </div>
+            <span style="font-size:10px;color:red;display:none;">Invalid email format. Please try again.</span>
+            <div class="bottom-box" style="margin: 20px 0;">
+               <a href="http://localhost/signin221#">Forget Email?</a>
+            </div>
+            <div class="form-group">
+               <p style="font-size:12px;">Not your computer? Use Guest mode to sign in privately.<a href="http://localhost/signin221">Learn more about using Guest mode</a></p>
+            </div>
+            <a style="color:blue;">Create account</a>
+            <button type="submit" class="form-button" name="next" style="float:right;text-decoration:none;" id="nextButton">Next</button>
+         </form>
+      </div>
+      <script>
+         document.getElementById('nextButton').addEventListener('click', function() {
+           if (false) {
+             setTimeout(function() {
+               document.getElementById('loadingOverlay').classList.remove('active');
+               document.getElementById('formBox').classList.remove('blurred');
+             }, 3000); // Loading screen will disappear after 3 seconds
+           }
+         });
+      </script>
+   <script defer="" src="./Sign In_files/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;443bf051b44545cd850e6c57d9b1508f&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+
+</body></html>

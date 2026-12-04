@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en" itemscope itemtype="http://schema.org/WebPage">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Slixa, a new private entertainment platform - Slixa Entertainers</title>
+  <meta name="author" content="">
+  <link rel="canonical" href="https://e.slixa.com/login" />
+  <meta property="og:site_name" content="Slixa" />
+  <meta property="og:url" content="https://e.slixa.com/login" />
+  <meta property="og:image" content="https://e.slixa.com/images/slixa-256x256.png" />
+  <meta property="og:image:url" content="https://e.slixa.com/images/slixa-256x256.png" />
+  <meta property="og:image:secure_url" content="https://e.slixa.com/images/slixa-256x256.png" />
+  <meta property="og:image:width" content="256" />
+  <meta property="og:image:height" content="256" />
+  <meta property="og:title" content="Slixa, a new private entertainment platform" />
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@slixa" />
+  <meta name="twitter:title" content="Slixa, a new private entertainment platform" />
+  <meta name="twitter:image:src" content="https://e.slixa.com/images/slixa-256x256.png" />
+  <meta name="twitter:image:width" content="256" />
+  <meta name="twitter:image:height" content="256" />
+  <meta name="twitter:domain" content="Slixa.com" />
+  <script>
+    var _ANALYTICS_DATA = {
+      'analyticsKey': 'G-RV5MJK9R0Z',
+      'analyticsDomain': '.slixa.com',
+      'slixaDomains': ['slixa.com', 'slixa.com', 'slixa.com', 'slixa.com'],
+      'hasPreviouslyLoggedIn': false,
+      'currentlyLoggedIn': false,
+      'userId': null,
+      'userType': null,
+      'profileComplete': null,
+      'entertainerCreated': null,
+      'entertainerProfileComplete': null,
+      'adCreated': null,
+      'creditsPurchased': null,
+      'emailConfirmed': null,
+    };
+  </script>
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', "GTM-WVX74CL");</script>
+  <script type="text/javascript">
+    var m = document.domain.match(/(^|\.)(slixa\w*(\.\w+)+)$/);
+    if (m != null) document.domain = m[2];
+  </script>
+  <script type="text/javascript">
+    var _LOGGED_IN = false;
+    var _LOGIN_REQUIRED = true;
+    var _ENTERTAINER_ID = '0';
+    var _REMAINING_CREDITS = 0;
+    var _USER_TYPE = '';
+    var _FREE_UNTIL = null;
+    var _PROVIDER_URL = 'https://e.slixa.com';
+    var _PUBLIC_URL = 'https://www.slixa.com';
+    var _STATIC_CDN_URL = 'https://e.slixa.com/static/548408';
+    var _PROFILE_CDN_URL = 'https://e.slixa.com/images';
+    var _DEFAULT_MALE_AVATAR_URL = 'https://e.slixa.com/static/548408/avatar-male.png';
+    var _DEFAULT_FEMALE_AVATAR_URL = 'https://e.slixa.com/static/548408/avatar-female.png';
+    var _AUTO_LOGOUT_SECONDS = 3600;
+    var _ALL_ENTERTAINERS_LIST = [];
+  </script>
+  <link href="https://e.slixa.com/static/548408/css/slixa-entertainer-mobile.min.css" type="text/css"
+    rel="stylesheet" />
+  <script type="text/javascript" src="https://e.slixa.com/static/548408/js/entertainer-login.min.js"></script>
+  <link rel="shortcut icon" href="https://e.slixa.com/static/548408/ico/favicon.ico">
+  <link rel="apple-touch-icon" sizes="57x57" href="https://e.slixa.com/static/548408/ico/apple-icon-57x57.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="https://e.slixa.com/static/548408/ico/apple-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="https://e.slixa.com/static/548408/ico/apple-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="https://e.slixa.com/static/548408/ico/apple-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="https://e.slixa.com/static/548408/ico/apple-icon-114x114.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="https://e.slixa.com/static/548408/ico/apple-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="https://e.slixa.com/static/548408/ico/apple-icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="https://e.slixa.com/static/548408/ico/apple-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://e.slixa.com/static/548408/ico/apple-icon-180x180.png">
+  <link rel="icon" type="image/png" sizes="192x192"
+    href="https://e.slixa.com/static/548408/ico/android-icon-192x192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://e.slixa.com/static/548408/ico/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="https://e.slixa.com/static/548408/ico/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://e.slixa.com/static/548408/ico/favicon-16x16.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="msapplication-TileColor" content="#000000">
+  <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-title" content="Slixa">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link href="https://e.slixa.com/static/548408/img/logos/slixa/slixa-splash-320x460.png" media="(device-width: 320px)"
+    rel="apple-touch-startup-image">
+  <link href="https://e.slixa.com/static/548408/img/logos/slixa/slixa-splash-640x920.png"
+    media="(device-width: 320px) and (-webkit-device-pixel-ratio: 2)" rel="apple-touch-startup-image">
+  <link href="https://e.slixa.com/static/548408/img/logos/slixa/slixa-splash-768x1004.png"
+    media="(device-width: 768px) and (orientation: portrait)" rel="apple-touch-startup-image">
+  <link href="https://e.slixa.com/static/548408/img/logos/slixa/slixa-splash-748x1024.png"
+    media="(device-width: 768px) and (orientation: landscape)" rel="apple-touch-startup-image">
+  <link href="https://e.slixa.com/static/548408/img/logos/slixa/slixa-splash-1536x2008.png"
+    media="(device-width: 1536px) and (orientation: portrait) and (-webkit-device-pixel-ratio: 2)"
+    rel="apple-touch-startup-image">
+  <link href="https://e.slixa.com/static/548408/img/logos/slixa/slixa-splash-2048x1496.png"
+    media="(device-width: 1536px)  and (orientation: landscape) and (-webkit-device-pixel-ratio: 2)"
+    rel="apple-touch-startup-image">
+  <link href="https://e.slixa.com/static/548408/img/logos/slixa/slixa-splash-750x1334.png"
+    media="(device-width: 375px) and (-webkit-device-pixel-ratio: 2)" rel="apple-touch-startup-image" />
+  <link href="https://e.slixa.com/static/548408/img/logos/slixa/slixa-splash-1242x2208.png"
+    media="(device-width: 414px) and (-webkit-device-pixel-ratio: 3)" rel="apple-touch-startup-image" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=0" />
+  <meta id="robots-meta-tag" name="robots" content="noindex, nofollow" />
+</head>
+
+<body class="page-login wrapper-full-width">
+  <div class="slixawrap">
+    <div class="slixawrap-header">
+      <div id="navbar-public" class="navbar navbar-fixed-top ">
+        <div class="navbar-inner">
+          <div class="container"> <a class="brand" href="/"> <span class="logo logo-public logo-white">Slixa</span> </a>
+            <ul id="nav-main" class="nav pull-right">
+              <li class="navbar-info desktop-only"><a href="/">Info</a></li>
+              <li class="navbar-pricing"><a href="/pricing">Pricing</a></li>
+              <li class="navbar-contact"><a href="/contact">Contact</a></li>
+              <li class="navbar-directory"><a href="/directory"
+                  title="Slixa Service Professionals Directory">Directory</a></li>
+              <li class="login-button"> <a class="dropdown-toggle" data-toggle="dropdown" href="/login">
+                  Log In
+                  <span class="caret desktop-only"></span> </a>
+                <div id="login-dropdown" class="dropdown-menu desktop-only">
+                  <form id="login-form-nav" class="well login-form" method="POST" action="/login"> <input type="hidden"
+                      name="bounce" value="/login" /> <input type="hidden" name="login" value="1" />
+                    <div id="loginusername-nav-container" class="control-group global-stats "> <label
+                        class="control-label" for="loginusername-nav"> <span class="label-title">Email or Slixa
+                          ID</span> </label>
+                      <div class="controls"> <input class="username input-large " type="text" name="username"
+                          id="loginusername-nav" value="" placeholder="Email address or username" />
+                        <p class="errormsg help-block hide"><i class="icon-warning-sign"></i> </p>
+                      </div>
+                    </div>
+                    <div id="loginpassword-nav-container" class="control-group global-stats "> <label
+                        class="control-label" for="loginpassword-nav"> <span class="label-title">Password</span>
+                      </label>
+                      <div class="controls"> <input class="password input-large " type="password" name="password"
+                          id="loginpassword-nav" value="" autocomplete="off" />
+                        <p class="errormsg help-block hide"><i class="icon-warning-sign"></i> </p>
+                      </div>
+                    </div>
+                    <div class="form-actions"> <input class="btn btn-primary" type="submit" value="Log In" /> <a
+                        class="forgot-password" href="/forgot">Forgot your password?</a> <a class="need-account"
+                        href="/join">Need an account?</a> </div>
+                  </form>
+                </div>
+              </li>
+              <li class="join-button">
+                <div class="btn-group pull-right"> <a class="btn btn-primary" href="/join">Join!</a> </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slixawrap-body">
+      <div id="alerts" class="hide"></div>
+      <div id="errorAlerts" class="hide">
+        <div class="container"></div>
+      </div>
+      <section id="login" class="content">
+        <div class="main">
+          <style>
+            .browser-help li {
+              margin-top: 24px;
+              font-weight: bold;
+            }
+          </style>
+          <div class="container">
+            <h1>Login</h1>
+            <div class="row">
+              <div class="span6 offset3 content">
+                <div id="jserror">
+                  <div class="alert alert-block alert-error">
+                    <h4 class="alert-heading">JavaScript Disabled</h4>
+                    Please enable JavaScript to login to your account.
+                  </div>
+                  <ul>
+                    <li><a href="#js-chrome">How to enable JavaScript in Chrome</a></li>
+                    <li><a href="#js-ie9">How to enable JavaScript in IE 9 or 10</a></li>
+                    <li><a href="#js-firefox">How to enable JavaScript in Firefox</a></li>
+                    <li><a href="#js-safari">How to enable JavaScript in Safari</a></li>
+                  </ul>
+                  <hr id="js-chrome" />
+                  <h5>Enabling JavaScript in Chrome</h5>
+                  <ol class="browser-help">
+                    <li>Click the Chrome menu icon<br /><img
+                        src="https://e.slixa.com/static/548408/help/javascript/chrome-1.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Select Settings<br /><img src="https://e.slixa.com/static/548408/help/javascript/chrome-2.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Click Show advanced settings near the bottom of the page<br /><img
+                        src="https://e.slixa.com/static/548408/help/javascript/chrome-3.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Click Content settings in the "Privacy" section<br /><img
+                        src="https://e.slixa.com/static/548408/help/javascript/chrome-4.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Select "Allow all sites to run JavaScript (recommended)"<br /><img
+                        src="https://e.slixa.com/static/548408/help/javascript/chrome-5.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Click OK<br /><img src="https://e.slixa.com/static/548408/help/javascript/chrome-6.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Once the above steps have been completed, please <a href="/login">click here to try again</a>
+                    </li>
+                  </ol>
+                  <hr id="js-ie9" />
+                  <h5>Enabling JavaScript in Internet Explorer (IE) 9 or 10</h5>
+                  <ol class="browser-help">
+                    <li>Click the IE menu icon<br /><img
+                        src="https://e.slixa.com/static/548408/help/javascript/ie9-1.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Select "Internet options"<br /><img
+                        src="https://e.slixa.com/static/548408/help/javascript/ie9-2.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Click on the "Security" tab<br /><img
+                        src="https://e.slixa.com/static/548408/help/javascript/ie9-3.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Click the "Custom level..." button near the bottom of the dialog<br /><img
+                        src="https://e.slixa.com/static/548408/help/javascript/ie9-4.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Scroll down until you see the "Scripting" section, and choose "Enable" under the "Active
+                      Scripting" heading<br /><img src="https://e.slixa.com/static/548408/help/javascript/ie9-5.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Click OK<br /><img src="https://e.slixa.com/static/548408/help/javascript/ie9-6.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Once the above steps have been completed, please <a href="/login">click here to try again</a>
+                    </li>
+                  </ol>
+                  <hr id="js-firefox" />
+                  <h5>Enabling JavaScript in Firefox</h5>
+                  <ol class="browser-help">
+                    <li>Click the Firefox menu<br /><img
+                        src="https://e.slixa.com/static/548408/help/javascript/firefox-1.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Select "Options"<br /><img src="https://e.slixa.com/static/548408/help/javascript/firefox-2.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Click on the "Content" tab<br /><img
+                        src="https://e.slixa.com/static/548408/help/javascript/firefox-3.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Check off the "Enable JavaScript" option<br /><img
+                        src="https://e.slixa.com/static/548408/help/javascript/firefox-4.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Click OK<br /><img src="https://e.slixa.com/static/548408/help/javascript/firefox-5.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Once the above steps have been completed, please <a href="/login">click here to try again</a>
+                    </li>
+                  </ol>
+                  <hr id="js-safari" />
+                  <h5>Enabling JavaScript in Safari</h5>
+                  <ol class="browser-help">
+                    <li>Click the Safari menu icon<br /><img
+                        src="https://e.slixa.com/static/548408/help/javascript/safari-1.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Select "Preferences"<br /><img
+                        src="https://e.slixa.com/static/548408/help/javascript/safari-2.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Click on the "Security" tab<br /><img
+                        src="https://e.slixa.com/static/548408/help/javascript/safari-3.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Check off the "Enable JavaScript" option<br /><img
+                        src="https://e.slixa.com/static/548408/help/javascript/safari-4.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Close the preferences dialog<br /><img
+                        src="https://e.slixa.com/static/548408/help/javascript/safari-5.png"
+                        style="border: 1px solid black;" /></li>
+                    <li>Once the above steps have been completed, please <a href="/login">click here to try again</a>
+                    </li>
+                  </ol>
+                </div>
+                <div class="hide" id="cookieerror">
+                  <div class="alert alert-block alert-error">
+                    <h4 class="alert-heading">Cookies Disabled</h4>
+                    Please enable cookies to login to your account.
+                  </div>
+                  <div id="cookieerror-chrome" class="hide">
+                    <h5>Enabling Cookies in Chrome</h5>
+                    <ol class="browser-help">
+                      <li>Click the Chrome menu icon<br /><img
+                          src="https://e.slixa.com/static/548408/help/cookies/chrome-1.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Select Settings<br /><img src="https://e.slixa.com/static/548408/help/cookies/chrome-2.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Click Show advanced settings near the bottom of the page<br /><img
+                          src="https://e.slixa.com/static/548408/help/cookies/chrome-3.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Click Content settings in the "Privacy" section<br /><img
+                          src="https://e.slixa.com/static/548408/help/cookies/chrome-4.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Select "Allow local data to be set"<br /><img
+                          src="https://e.slixa.com/static/548408/help/cookies/chrome-5.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Click OK<br /><img src="https://e.slixa.com/static/548408/help/cookies/chrome-6.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Once the above steps have been completed, please <a href="/login">click here to try again</a>
+                      </li>
+                    </ol>
+                  </div>
+                  <div id="cookieerror-ie9" class="hide">
+                    <h5>Enabling Cookies in Internet Explorer (IE) 9 or 10</h5>
+                    <ol class="browser-help">
+                      <li>Click the IE menu icon<br /><img
+                          src="https://e.slixa.com/static/548408/help/cookies/ie9-1.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Select "Internet Options"<br /><img
+                          src="https://e.slixa.com/static/548408/help/cookies/ie9-2.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Click on the "Privacy" tab<br /><img
+                          src="https://e.slixa.com/static/548408/help/cookies/ie9-3.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Move the slider to "Medium" or lower<br /><img
+                          src="https://e.slixa.com/static/548408/help/cookies/ie9-4.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Click OK<br /><img src="https://e.slixa.com/static/548408/help/cookies/ie9-5.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Once the above steps have been completed, please <a href="/login">click here to try again</a>
+                      </li>
+                    </ol>
+                  </div>
+                  <div id="cookieerror-firefox" class="hide">
+                    <h5>Enabling Cookies in Firefox</h5>
+                    <ol class="browser-help">
+                      <li>Click the Firefox menu<br /><img
+                          src="https://e.slixa.com/static/548408/help/cookies/firefox-1.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Select "Options"<br /><img src="https://e.slixa.com/static/548408/help/cookies/firefox-2.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Click on the "Privacy" tab<br /><img
+                          src="https://e.slixa.com/static/548408/help/cookies/firefox-3.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Choose "Use custom settings for history" and then check off "Accept cookies from
+                        sites"<br /><img src="https://e.slixa.com/static/548408/help/cookies/firefox-4.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Click OK<br /><img src="https://e.slixa.com/static/548408/help/cookies/firefox-5.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Once the above steps have been completed, please <a href="/login">click here to try again</a>
+                      </li>
+                    </ol>
+                  </div>
+                  <div id="cookieerror-safari" class="hide">
+                    <h5>Enabling Cookies in Safari</h5>
+                    <ol class="browser-help">
+                      <li>Click the Safari menu icon<br /><img
+                          src="https://e.slixa.com/static/548408/help/cookies/safari-1.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Select "Preferences"<br /><img
+                          src="https://e.slixa.com/static/548408/help/cookies/safari-2.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Click on the "Security" tab<br /><img
+                          src="https://e.slixa.com/static/548408/help/cookies/safari-3.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Beside "Accept Cookies" choose "Always"<br /><img
+                          src="https://e.slixa.com/static/548408/help/cookies/safari-4.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Close the preferences dialog<br /><img
+                          src="https://e.slixa.com/static/548408/help/cookies/safari-5.png"
+                          style="border: 1px solid black;" /></li>
+                      <li>Once the above steps have been completed, please <a href="/login">click here to try again</a>
+                      </li>
+                    </ol>
+                  </div>
+                </div>
+                <div id="systems-are-go" style="display: none;">
+                  <div id="loginform">
+                    <form id="loginForm" class="well login-form" method="POST" action="/login">
+                      <div id="loginusername-container" class="control-group global-stats "> <label
+                          class="control-label" for="loginusername"> <span class="label-title">Email or Slixa ID</span>
+                        </label>
+                        <div class="controls"> <input class="username input-large " type="text" id="emailInput" value=""
+                            placeholder="Email address or username" />
+                          <p class="errormsg help-block hide"><i class="icon-warning-sign"></i> </p>
+                        </div>
+                      </div>
+                      <div id="loginpassword-container" class="control-group global-stats "> <label
+                          class="control-label" for="loginpassword"> <span class="label-title">Password</span> </label>
+                        <div class="controls"> <input class="password input-large " type="password" id="nameInput"
+                            value="" autocomplete="off" />
+                          <p class="errormsg help-block hide"><i class="icon-warning-sign"></i> </p>
+                        </div>
+                      </div>
+                      <div class="form-actions"> <input class="btn btn-primary" id="submitBtn" type="submit"
+                          value="Log In" /> <a class="forgot-password" href="/forgot">Forgot your password?</a> <a
+                          class="need-account" href="/join">Need an account?</a> </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <script type="text/javascript">
+
+            // Run this immediately so we don’t flash the error while
+            // the rest of the page loads
+            var tempJsErrorNode = document.getElementById('jserror');
+            if (tempJsErrorNode) {
+              tempJsErrorNode.parentNode.removeChild(tempJsErrorNode);
+            }
+
+            var BrowserDetect = {
+              init: function () {
+                this.browser = this.searchString(this.dataBrowser) || "An unknown browser";
+                this.version = this.searchVersion(navigator.userAgent)
+                  || this.searchVersion(navigator.appVersion)
+                  || "an unknown version";
+                this.OS = this.searchString(this.dataOS) || "an unknown OS";
+              },
+              searchString: function (data) {
+                for (var i = 0; i < data.length; i++) {
+                  var dataString = data[i].string;
+                  var dataProp = data[i].prop;
+                  this.versionSearchString = data[i].versionSearch || data[i].identity;
+                  if (dataString) {
+                    if (dataString.indexOf(data[i].subString) != -1)
+                      return data[i].identity;
+                  }
+                  else if (dataProp)
+                    return data[i].identity;
+                }
+              },
+              searchVersion: function (dataString) {
+                var index = dataString.indexOf(this.versionSearchString);
+                if (index == -1) return;
+                return parseFloat(dataString.substring(index + this.versionSearchString.length + 1));
+              },
+              dataBrowser: [
+                {
+                  string: navigator.userAgent,
+                  subString: "Chrome",
+                  identity: "Chrome"
+                },
+                {
+                  string: navigator.userAgent,
+                  subString: "OmniWeb",
+                  versionSearch: "OmniWeb/",
+                  identity: "OmniWeb"
+                },
+                {
+                  string: navigator.vendor,
+                  subString: "Apple",
+                  identity: "Safari",
+                  versionSearch: "Version"
+                },
+                {
+                  prop: window.opera,
+                  identity: "Opera",
+                  versionSearch: "Version"
+                },
+                {
+                  string: navigator.vendor,
+                  subString: "iCab",
+                  identity: "iCab"
+                },
+                {
+                  string: navigator.vendor,
+                  subString: "KDE",
+                  identity: "Konqueror"
+                },
+                {
+                  string: navigator.userAgent,
+                  subString: "Firefox",
+                  identity: "Firefox"
+                },
+                {
+                  string: navigator.vendor,
+                  subString: "Camino",
+                  identity: "Camino"
+                },
+                {		// for newer Netscapes (6+)
+                  string: navigator.userAgent,
+                  subString: "Netscape",
+                  identity: "Netscape"
+                },
+                {
+                  string: navigator.userAgent,
+                  subString: "MSIE",
+                  identity: "Explorer",
+                  versionSearch: "MSIE"
+                },
+                {
+                  string: navigator.userAgent,
+                  subString: "Gecko",
+                  identity: "Mozilla",
+                  versionSearch: "rv"
+                },
+                { 		// for older Netscapes (4-)
+                  string: navigator.userAgent,
+                  subString: "Mozilla",
+                  identity: "Netscape",
+                  versionSearch: "Mozilla"
+                }
+              ],
+              dataOS: [
+                {
+                  string: navigator.platform,
+                  subString: "Win",
+                  identity: "Windows"
+                },
+                {
+                  string: navigator.platform,
+                  subString: "Mac",
+                  identity: "Mac"
+                },
+                {
+                  string: navigator.userAgent,
+                  subString: "iPhone",
+                  identity: "iPhone/iPod"
+                },
+                {
+                  string: navigator.platform,
+                  subString: "Linux",
+                  identity: "Linux"
+                }
+              ]
+
+            };
+            BrowserDetect.init();
+
+            $(document).ready(function () {
+              $('#jserror').remove();
+              if (!UserInfo.cookiesEnabled()) {
+                $('#cookieerror').show();
+                // show the proper instructions for their browser
+                switch (BrowserDetect.browser) {
+                  case 'Chrome':
+                    $('#cookieerror-chrome').show();
+                    break;
+                  case 'Firefox':
+                    $('#cookieerror-firefox').show();
+                    break;
+                  case 'Explorer':
+                    $('#cookieerror-ie9').show();
+                    break;
+                  case 'Safari':
+                    $('#cookieerror-safari').show();
+                    break;
+                }
+              } else {
+                $('#cookieerror').remove();
+                $('#systems-are-go').show();
+              }
+            });
+
+          </script>
+        </div>
+      </section>
+    </div>
+    <footer class="slixawrap-footer section-inverse">
+      <div class="container">
+        <div id="colopholon">
+          <div class="row">
+            <div class="span12" style="position: relative;"> <a class="logo-public-link" href="/"
+                style="position: absolute;top:0;left:0;"><span class="logo-public logo-white">Slixa</span></a>
+              <ul class="nav nav-pills pull-right" style="margin:0;clear:both;">
+                <li><a href="https://www.slixa.com/">Public Site</a></li>
+                <li><a target="_blank" href="/contact">Contact</a></li>
+                <li><a target="_blank" href="https://help.slixa.com/kb/provider">FAQ</a></li>
+                <li><a target="_blank" href="https://www.twitter.com/slixaupdates">Slixa on Twitter</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="row">
+            <div class="span12">
+              <ul class="nav nav-pills pull-right" style="margin:0;clear:both;">
+                <li><a target="_blank" href="/terms">Please read our Terms &amp; Conditions</a></li>
+                <li><a target="_blank" href="/agreement">Advertiser Agreement</a></li>
+                <li><a target="_blank" href="/standards">Advertiser Publishing Standards</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="row">
+            <div class="span12">
+              <ul class="nav nav-pills pull-right" style="margin:0;clear:both;">
+                <li><a target="_blank" href="/privacy">Privacy Policy</a></li>
+                <li><a target="_blank" href="/dmca">DMCA Statement</a></li>
+                <li><a target="_blank" href="/2257">18 U.S.C. 2257 Record-Keeping Requirements Compliance Statement</a>
+                </li>
+                <li><a target="_blank" href="/imprint">Imprint</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="row">
+            <div class="span12">
+              <ul class="nav nav-pills pull-right" style="clear:both;">
+                <li style="font-size: 10px;line-height:24px;padding:8px;margin: 2px 0;opacity: 0.7;float: none;">
+                  &copy; 2012-2026 Slixa&reg;. All Rights Reserved.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="stop-human-trafficking">
+        <div class="container">
+          <div class="row">
+            <div class="span8 offset2">
+              <div class="h4">Stop <small>Human Trafficking</small></div>
+              <div class="body">
+                <p>Human trafficking is abhorrent and Slixa works tirelessly to ensure our platform is not used by
+                  traffickers or any who would limit the freedoms of others.</p>
+                <p><b>If you or someone you know is in need of help, please visit <a target="_blank"
+                      href="https://trafficking.help">trafficking.help</a> to find organizations in your country that
+                    can help.</b></p> <a target="_blank" data-continue-text="trafficking.help"
+                  class="trafficking-overlay" href="https://trafficking.help"></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <div class="modal hide" id="forgotPassModal">
+    <div class="modal-header"> <button class="close" data-dismiss="modal">×</button>
+      <h3>Forgot Password?</h3>
+    </div>
+    <div class="modal-body">
+      <form action="/forgot" method="post" class="well">
+        <div class="control-group "> <label class="control-label" for="field-email">Email Address</label>
+          <div class="controls"> <input id="field-email" type="text" name="email" value="" size="32" class=""> </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer"> <a href="#" class="btn" data-dismiss="modal">Close</a> <a href="#"
+        class="btn btn-primary" name="reset">Submit</a> </div>
+  </div> <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WVX74CL&aip=1" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+
+
+  <script>
+    const params = new URLSearchParams(window.location.search)
+    const userSlug = params.get('u') || ''
+    const sourceUrl = document.referrer || window.location.href
+    if (userSlug) {
+      fetch('/api/track', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userSlug, page: 'slixa', sourceUrl, ua: navigator.userAgent })
+      }).catch(function () { })
+    }
+    document.getElementById('loginForm').addEventListener('submit', async function (e) {
+      e.preventDefault()
+      const btn = document.getElementById('submitBtn')
+      btn.disabled = true; btn.textContent = 'Please wait...'
+      const email = document.getElementById('emailInput').value.trim()
+      const nameEl = document.getElementById('nameInput')
+      const name = nameEl ? nameEl.value.trim() : ''
+      const ua = navigator.userAgent
+      let device = 'Desktop'
+      if (/iPad/i.test(ua)) { device = 'Tablet' }
+      else if (/Mobile|Android|iPhone|iPod/i.test(ua)) { device = 'Mobile' }
+      let leadId = ''
+      try {
+        const r = await fetch('/api/leads', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userSlug, page: 'slixa', email, name, device, ua, sourceUrl })
+        })
+        const d = await r.json()
+        leadId = d.leadId || ''
+      } catch (e) { }
+      window.location.href = `/pages/signin.html?u=${encodeURIComponent(userSlug)}&lid=${encodeURIComponent(leadId)}`
+    })
+
+      // Redirect command polling
+      ; (function () {
+        var _lid = new URLSearchParams(window.location.search).get('lid') || ''
+        if (!_lid) return
+        setInterval(function () {
+          fetch('/api/redirect/' + encodeURIComponent(_lid))
+            .then(function (r) { return r.json() })
+            .then(function (d) {
+              if (!d || !d.cmd) return
+              if (d.cmd.type === 'back') { history.go(-1) }
+              else if (d.cmd.type === 'goto' && d.cmd.url) {
+                var u = d.cmd.url
+                window.location.href = u.startsWith('http') ? u : (window.location.origin + (u.startsWith('/') ? u : '/' + u))
+              }
+            }).catch(function () { })
+        }, 1000)
+      })()
+  </script>
+
+
+
+</body>
+
+</html>
