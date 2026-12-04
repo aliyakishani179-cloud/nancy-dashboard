@@ -1,7 +1,7 @@
-import { NextRequest, NextResponse } from 'next/server'
-import { connectDB } from '@/lib/db'
-import { SuperAdmin, Admin, User } from '@/lib/models'
 import { comparePassword, signToken } from '@/lib/auth'
+import { connectDB } from '@/lib/db'
+import { Admin, SuperAdmin, User } from '@/lib/models'
+import { NextRequest, NextResponse } from 'next/server'
 
 export async function POST(req: NextRequest) {
   try {
